@@ -1,0 +1,79 @@
+[
+ {
+  "id": "lujub-alablaq",
+  "title": "صخبْ ألابْلقْ",
+  "genre": "Thriller",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 18,
+  "cover": "stories/lujub-alablaq.jpg",
+  "file": "stories/lujub-alablaq.txt",
+  "draft": true,
+  "only": [
+   "joyhoy2000@gmail.com"
+  ]
+ },
+ {
+  "id": "rahn-addayn",
+  "title": "رهْن الدّيْن",
+  "genre": "Science Fiction",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 4,
+  "cover": "stories/rahn-addayn.jpg",
+  "file": "stories/rahn-addayn.txt",
+  "new": true
+ },
+ {
+  "id": "laqta-nadira",
+  "title": "وهْج..",
+  "genre": "Thriller",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 2,
+  "cover": "stories/laqta-nadira.jpg",
+  "file": "stories/laqta-nadira.txt"
+ },
+ {
+  "id": "tawqeet-sayyi",
+  "title": "حظٌّ عاثر",
+  "genre": "Science Fiction",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 2,
+  "cover": "stories/tawqeet-sayyi.jpg",
+  "file": "stories/tawqeet-sayyi.txt",
+  "fill": true
+ },
+ {
+  "id": "qitat-jareeda",
+  "title": "قطعة جريدة",
+  "genre": "Mystery",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 2,
+  "cover": "stories/qitat-jareeda.jpg",
+  "file": "stories/qitat-jareeda.txt"
+ },
+ {
+  "id": "maataf-mulattakh",
+  "title": "معطف ملطخ",
+  "genre": "Detective",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 2,
+  "cover": "stories/maataf-mulattakh.jpg",
+  "file": "stories/maataf-mulattakh.txt"
+ },
+ {
+  "id": "al-laylah-dhatuha",
+  "title": "الليله ذاتَها…",
+  "genre": "Horror",
+  "tag": "قصة قصيرة",
+  "year": 2026,
+  "minutes": 2,
+  "cover": "stories/al-laylah-dhatuha.jpg",
+  "file": "stories/al-laylah-dhatuha.txt",
+  "coverInvert": true
+ }
+]
