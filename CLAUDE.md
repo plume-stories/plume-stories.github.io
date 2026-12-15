@@ -1,7 +1,7 @@
 # Inkverse
 
 A private Arabic short-story library (PWA) written by the repo owner and shared with friends.
-Live: https://hassanalkaf-a11y.github.io/Inkverse/ — GitHub Pages, branch `main`, root folder.
+Live: https://plumestories.pages.dev/ — Cloudflare Pages project `plumestories`. Its build command clones THIS repo (`hassanalkaf-a11y/Inkverse`) into `out/`; `.github/workflows/deploy.yml` here calls the Cloudflare deploy hook on every push, so a push goes live in ~1 min. (The Pages project is still linked to `plume-stories/plume-stories.github.io`, whose old mirror workflow is no longer needed.) Old URLs https://hassanalkaf-a11y.github.io/Inkverse/ and https://plume-stories.github.io/ redirect to the new one (script at top of `<head>`).
 Every push to `main` is the release; friends get it at the same link automatically.
 **Commit and push straight to `main`** (no PRs or feature branches) unless the owner asks otherwise — he can't merge PRs from his phone.
 
@@ -32,7 +32,7 @@ Every push to `main` is the release; friends get it at the same link automatical
 1. Put text in `stories/<id>.txt` and cover in `stories/<id>.jpg`.
 2. Add the entry at the top of `books.json`, move `"new": true` to it.
 3. Bump the cache in `sw.js`, commit, push.
-4. Give the owner the deep link `https://hassanalkaf-a11y.github.io/Inkverse/?story=<id>` (opens the story directly; use it as OneSignal Launch URL).
+4. Give the owner the deep link `https://plumestories.pages.dev/?story=<id>` (opens the story directly; use it as OneSignal Launch URL).
 
 ## Services
 - **Accounts + sync: Firebase** project `inkverse-9fdc5`, email/password only, via REST (no SDK, for instant load).
