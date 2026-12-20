@@ -456,7 +456,8 @@ body.ringon #grid,body.ringon #feat{display:none}
 #ring .rst{position:absolute;inset:0 0 60px;perspective:1000px;perspective-origin:50% 20%}
 #ring .rg{position:absolute;left:50%;top:50%;margin-top:-140px;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 #ring .ri{position:absolute;left:-88px;top:0;width:176px;height:250px;cursor:pointer}
-#ring .rf{width:100%;height:100%;border-radius:14px;overflow:hidden;background:#140d1f;box-shadow:0 18px 36px rgba(0,0,0,.6),0 0 0 .5px rgba(220,200,255,.28);animation:rFloat 5s ease-in-out infinite}
+#ring .rf{width:100%;height:100%;border-radius:14px;overflow:hidden;background:#140d1f;box-shadow:0 0 0 .5px rgba(220,200,255,.28);animation:rFloat 5s ease-in-out infinite;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#ring.moving .rf{animation-play-state:paused}
 #ring .rf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
 @keyframes rFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-13px,0)}}
 #ring .rgl{position:absolute;left:50%;bottom:118px;width:300px;height:40px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(155,107,214,.45),transparent);pointer-events:none}
@@ -477,9 +478,15 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 .twbtn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:18px!important;font:400 19px "Special Elite","Italiana",serif!important;letter-spacing:.04em;position:relative}
 .twbtn .twico{opacity:.9}
 .twbtn .twdot{position:absolute;top:12px;left:16px;width:7px;height:7px;border-radius:50%;background:#c9a8f0;box-shadow:0 0 8px #c9a8f0}
-#tw{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 60% at 50% 42%,#3a3530 0%,#24201c 55%,#121110 100%);color:#efe2c8;display:none;opacity:0;transition:opacity .3s,background .5s}
+#tw{position:fixed;inset:0;z-index:40;background:#0b0a09;color:#efe2c8;display:none;opacity:0;transition:opacity .3s,color .45s}
 #tw.on{display:block}#tw.vis{opacity:1}
-#tw.light{background:#ece5d6;color:#2b2621}
+#tw>*{z-index:1}
+#tw .twpaper{position:absolute;z-index:0;left:6px;right:6px;top:calc(max(12px,env(safe-area-inset-top)) + 58px);bottom:-30px;border-radius:50% 50% 0 0 / 38px 38px 0 0;
+  background:radial-gradient(120% 70% at 50% 40%,#3a3530 0%,#24201c 55%,#141210 100%);box-shadow:0 -6px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;pointer-events:none}
+#tw .twpaper::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,#f1ebdf 0%,#e9e1d1 60%,#ddd3c0 100%);opacity:0;transition:opacity .45s ease}
+#tw.light .twpaper::after{opacity:1}
+#tw.light{color:#2b2621}
+#tw .twtop{color:#efe2c8!important}
 #tw .twtop{position:absolute;top:max(12px,env(safe-area-inset-top));left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
 #tw .twtop button{width:44px;height:44px;border:0;background:none;color:inherit;opacity:.6;font-size:22px;cursor:pointer}
 #tw .twttl{font:400 20px "Special Elite",serif;letter-spacing:.06em;opacity:.55}
@@ -536,7 +543,9 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 
 /* Cover Flow mode (owner test) */
 #ring.flow .rst{perspective:900px;perspective-origin:50% 45%}
-#ring.flow .rf{animation:none!important;-webkit-box-reflect:below 4px linear-gradient(transparent 62%,rgba(255,255,255,.22))}
+#ring.flow .rf{animation:none!important;border-radius:6px 12px 12px 6px}
+#ring.flow .rst::after{content:"";position:absolute;left:-10px;right:-10px;top:calc(50% + 111px);height:14px;background:linear-gradient(#3a2a4e,#1d1428 60%,#0d0914);box-shadow:0 10px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(220,200,255,.35)}
+#ring.flow .rgl{display:none}
 #ring.flow .ri{transition:none}
 #ring.flow .rgl{opacity:.6}
 
@@ -545,6 +554,17 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 #tw .twseg button.on{opacity:1;background:rgba(239,226,200,.16)}
 #tw.light .twseg{background:rgba(43,38,33,.06);border-color:rgba(43,38,33,.18)}
 #tw.light .twseg button.on{background:rgba(43,38,33,.12)}
+
+#tw.light #twta{caret-color:transparent}
+
+
+/* old cobweb gauze on the rod: soft torn wisps, some draped at the ends, some dragged behind the carriage */
+#tw .gauze{position:absolute;left:0;top:-30px;width:100%;height:120px;pointer-events:none;overflow:visible;color:rgba(238,234,226,1)}
+#tw .gauze path{fill:none;stroke:currentColor;stroke-linecap:round}
+#tw .gauze .sh{fill:currentColor;stroke:none}
+#tw .gzs{opacity:.5}
+#tw.light .gauze{color:rgba(80,72,62,1)}
+#tw.light .gzs{opacity:.28}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Plũme", "url": "https://plumestories.pages.dev/", "inLanguage": "ar", "description": "Plũme — مكتبة قصص قصيرة بالعربي: غموض، تشويق، وخيال علمي. اقرأ مجانًا من جوالك.", "hasPart": [{"@type": "ShortStory", "name": "رهْن الدّيْن", "url": "https://plumestories.pages.dev/?story=rahn-addayn", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/rahn-addayn.jpg"}, {"@type": "ShortStory", "name": "وهْج..", "url": "https://plumestories.pages.dev/?story=laqta-nadira", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/laqta-nadira.jpg"}, {"@type": "ShortStory", "name": "حظٌّ عاثر", "url": "https://plumestories.pages.dev/?story=tawqeet-sayyi", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/tawqeet-sayyi.jpg"}, {"@type": "ShortStory", "name": "قطعة جريدة", "url": "https://plumestories.pages.dev/?story=qitat-jareeda", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/qitat-jareeda.jpg"}, {"@type": "ShortStory", "name": "معطف ملطخ", "url": "https://plumestories.pages.dev/?story=maataf-mulattakh", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/maataf-mulattakh.jpg"}, {"@type": "ShortStory", "name": "الليله ذاتَها…", "url": "https://plumestories.pages.dev/?story=al-laylah-dhatuha", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/al-laylah-dhatuha.jpg"}]}</script>
 </head>
@@ -589,11 +609,12 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="twrough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
 <div id="tw" role="dialog" aria-label="Thoughts" dir="rtl">
+  <div class="twpaper" aria-hidden="true"></div>
   <div class="twtop"><button id="twx" aria-label="Back">→</button><span class="twttl" dir="ltr">Thoughts</span><span class="twcnt" id="twcnt" dir="ltr">0 / 1000</span></div>
   <div class="twhdr" id="twhdr"></div>
-  <div class="stage" id="twst"><div class="bm"><div class="beam" id="twbeam"></div><div class="gd" id="twgd"></div></div><textarea id="twta" maxlength="1000" dir="auto" placeholder="ابدأ هنا."></textarea></div>
+  <div class="stage" id="twst"><div class="bm"><div class="beam" id="twbeam"></div><div class="gd" id="twgd"></div></div><textarea id="twta" maxlength="1000" dir="rtl" placeholder="ابدأ هنا."></textarea></div>
   <div class="mist"><i></i><i></i><i></i></div>
-  <div class="rail"><div class="rod"></div><div class="car" id="twcar"><div class="ham"></div><div class="cb"><i></i><i></i></div></div></div>
+  <div class="rail"><svg class="gauze" id="twgz" aria-hidden="true"><defs><filter id="gzf" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".015 .22" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation=".7"/></filter></defs><g filter="url(#gzf)"><g class="gzs" id="gzs"></g></g></svg><div class="rod"></div><div class="car" id="twcar"><div class="ham"></div><div class="cb"><i></i><i></i></div></div></div>
   <div class="twbar"><button class="twsend" id="twsend" disabled>أرسل</button><span></span><div class="twseg" id="twseg" role="group" aria-label="Mode"><button data-m="dark" class="on">Dark</button><button data-m="bright">Bright</button></div></div>
 </div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
@@ -756,9 +777,8 @@ function render(){
   const setH=(el,h)=>{ if(el.__h!==h){ el.innerHTML=h; el.__h=h; } };
   setH($("feat"), fb ? banHTML(fb,230,true) : "");
   try{ const rl0 = (LOADED && !view.q) ? filtered().filter(b=>b.cover) : [], rl = [...rl0.filter(b=>b.new&&!b.draft), ...rl0.filter(b=>!(b.new&&!b.draft))];
-    const rh = rl.length>2 ? `<div class="rst"><div class="rg">${rl.map(b=>`<div class="ri${b.new&&!b.draft&&!(state[b.id]||{}).opened?" rnew":""}" data-id="${esc(b.id)}" data-t="${esc(b.title)}"><div class="rf"><img src="${encodeURI(b.cover)}" alt="" draggable="false"></div></div>`).join("")}</div></div><div class="rgl"></div><div class="rgcap"><h4 dir="auto"></h4><p class="rgnew">✦ جديدة</p></div>` : "";
+    const rh = rl.length>2 ? `<div class="rst"><div class="rg">${rl.map(b=>`<div class="ri${b.new&&!b.draft&&!(state[b.id]||{}).opened?" rnew":""}" data-id="${esc(b.id)}" data-t="${esc(b.title)}"><div class="rf"><img src="stories/t/${encodeURIComponent(b.id)}.jpg" onerror="this.onerror=null;this.src='${encodeURI(b.cover)}'" alt="" draggable="false" decoding="async"></div></div>`).join("")}</div></div><div class="rgl"></div><div class="rgcap"><h4 dir="auto"></h4><p class="rgnew">✦ جديدة</p></div>` : "";
     document.body.classList.toggle("ringon", !!rh);
-    { const wf=$("ring").classList.contains("flow"); $("ring").classList.toggle("flow", isOwner()); if(wf!==isOwner() && $("ring").__h===rh && rh) window.ringInit&&window.ringInit(); }
     if($("ring").__h!==rh){ $("ring").innerHTML=rh; $("ring").__h=rh; window.ringInit&&window.ringInit(); } }catch(e){}
   const list = filtered().filter(b=>!fb || b.id!==fb.id), grid = $("grid");
   const msg = !LOADED ? "جارٍ فتح المكتبة…" : all.length ? (view.shelf==="all"?"لا توجد نتائج":"لا توجد قصص هنا بعد") : "القصص في الطريق… ✦";
@@ -1033,19 +1053,19 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
   // Cover Flow layout: pos = ang/step (continuous index of the centred cover)
   const drawFlow=rg=>{ rg.style.transform="none"; const pos=ang/step; let f=Math.max(0,Math.min(items.length-1,Math.round(pos)));
     items.forEach((it,i)=>{ const o=i-pos, a=Math.abs(o), s=Math.sign(o);
-      const x = a<=1 ? -o*104 : -s*(104+(a-1)*38), z = a<=1 ? 80-a*80 : -(a-1)*40, ry = a<=1 ? o*62 : s*62;
+      const x = a<=1 ? -o*112 : -s*(112+(a-1)*24), z = a<=1 ? 70-a*70 : -(a-1)*4, ry = a<=1 ? o*82 : s*82;
       it.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
-      it.style.zIndex=String(1000-Math.round(a*10)); it.style.opacity = a>3.6 ? "0" : "1"; it.firstChild.style.opacity="1"; });
+      it.style.zIndex=String(1000-Math.round(a*10)); it.style.opacity = a>8 ? "0" : "1"; it.firstChild.style.opacity="1"; });
     if(f!==front && cap){ front=f; cap.textContent=items[f].dataset.t; el.classList.toggle("fnew",items[f].classList.contains("rnew")); } };
   const draw=()=>{ const rg=el.querySelector(".rg"); if(!rg||!items.length) return; if(isFlow()) return drawFlow(rg); rg.style.transform=`translate3d(0,0,${-R}px) rotateX(-9deg) rotateY(${ang}deg)`;
     let f=0,best=1e9;
     items.forEach((it,i)=>{ const a=norm(ang-i*step), c=Math.cos(a*Math.PI/180), d=Math.min(a,360-a);
-      it.firstChild.style.opacity=(0.28+0.72*((c+1)/2)**1.7).toFixed(3); if(d<best){best=d;f=i;} });
+      const ov=(0.28+0.72*((c+1)/2)**1.7).toFixed(2); if(it.__o!==ov){ it.__o=ov; it.firstChild.style.opacity=ov; } if(d<best){best=d;f=i;} });
     if(f!==front && cap){ front=f; cap.textContent=items[f].dataset.t; el.classList.toggle("fnew",items[f].classList.contains("rnew")); } };
   const loop=()=>{ raf=0; if(drag){ draw(); return; }
     if(Math.abs(vel)>0.3 && !(isFlow() && (ang<0||ang>(items.length-1)*step))){ vel=Math.max(-9,Math.min(9,vel)); ang+=vel; vel*=0.92; draw(); raf=requestAnimationFrame(loop); return; }
     const mx=(items.length-1)*step, tg=isFlow()?Math.max(0,Math.min(mx,Math.round(ang/step)*step)):Math.round(ang/step)*step, d=tg-ang; if(Math.abs(d)>0.03){ ang+=d*0.15; draw(); raf=requestAnimationFrame(loop); } else { ang=tg; draw(); } };
-  const kick=()=>{ if(!raf) raf=requestAnimationFrame(loop); };
+  let mvT=0; const kick=()=>{ if(!el.classList.contains("moving")) el.classList.add("moving"); clearTimeout(mvT); mvT=setTimeout(()=>{ if(!raf&&!drag) el.classList.remove("moving"); },400); if(!raf) raf=requestAnimationFrame(loop); };
   window.ringInit=()=>{ items=[...el.querySelectorAll(".ri")]; cap=el.querySelector(".rgcap h4"); front=-1; if(!items.length) return;
     step=360/items.length; R=Math.round(88/Math.tan(Math.PI/items.length))+50;
     items.forEach((it,i)=>{ if(!isFlow()) it.style.transform=`rotateY(${-i*step}deg) translate3d(0,0,${R}px)`; it.firstChild.style.animationDelay=(-(i*0.71)%5).toFixed(2)+"s"; });
@@ -1089,18 +1109,31 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
   const zip=()=>{ const c=ac(); if(!c) return; const t0=c.currentTime; for(let k=0;k<9;k++) noise(t0+k*0.035,0.03,1800+k*90,2,0.18); noise(t0+0.34,0.08,700,1,0.5); };
   const mir=document.createElement("div"); Object.assign(mir.style,{position:"fixed",visibility:"hidden",whiteSpace:"pre-wrap",wordWrap:"break-word",top:"0",left:"0",pointerEvents:"none",zIndex:"-1"}); document.body.appendChild(mir);
   const caret=()=>{ const cs=getComputedStyle(ta); ["font","letterSpacing","padding","boxSizing","lineHeight","direction"].forEach(k=>mir.style[k]=cs[k]);
-    mir.style.width=ta.clientWidth+"px"; mir.dir=ta.dir&&ta.dir!=="auto"?ta.dir:(/[\u0600-\u06FF]/.test(ta.value)||!ta.value?"rtl":"ltr");
+    mir.style.width=ta.clientWidth+"px"; mir.dir=ta.dir||"rtl";
     mir.textContent=ta.value.slice(0,ta.selectionStart); const mk=document.createElement("span"); mk.textContent="\u200b"; mir.appendChild(mk);
     const mr=mir.getBoundingClientRect(), r=mk.getBoundingClientRect(); return {x:r.left-mr.left, line:Math.round((r.top-mr.top)/parseFloat(cs.lineHeight))}; };
-  const place=back=>{ const {x}=caret(); car.classList.toggle("back",!!back); car.style.transform=`translate3d(${stg.offsetLeft+x}px,0,0)`; beam.style.transform=gd.style.transform=`translate3d(${x}px,0,0)`;
+  const gzS=document.getElementById("gzs"), gzSvg=document.getElementById("twgz");
+  const Y=44; // rod centre inside the gauze svg
+  const P=(d,w,o)=>`<path d="${d}" stroke-width="${w}" opacity="${o}"/>`, SH=(d,o)=>`<path class="sh" d="${d}" opacity="${o}"/>`;
+  // static wisps draped over both rod ends
+  const drawEnds=()=>{ const W=gzSvg.clientWidth||360, R=W-12; let h="";
+    for(const [x,dir] of [[12,1],[R,-1]]){ const X=v=>x+dir*v;
+      h+=SH(`M${X(0)} ${Y-4}C${X(20)} ${Y+8} ${X(34)} ${Y+30} ${X(30)} ${Y+52}C${X(22)} ${Y+36} ${X(10)} ${Y+22} ${X(0)} ${Y+6}Z`,.10);
+      h+=P(`M${X(0)} ${Y-2}C${X(18)} ${Y+10} ${X(30)} ${Y+30} ${X(28)} ${Y+50}`,1.6,.55);
+      h+=P(`M${X(2)} ${Y+2}C${X(26)} ${Y+6} ${X(46)} ${Y+24} ${X(54)} ${Y+42}`,1.1,.45);
+      h+=P(`M${X(0)} ${Y-6}C${X(16)} ${Y-20} ${X(40)} ${Y-22} ${X(62)} ${Y-10}`,1,.35);
+      h+=P(`M${X(4)} ${Y+4}C${X(40)} ${Y+2} ${X(70)} ${Y+10} ${X(96)} ${Y+6}`,.8,.3); }
+    gzS.innerHTML=h; };
+  const webDraw=()=>{ if(!gzS.firstChild) drawEnds(); };
+  const place=back=>{ const {x}=caret(); const cx=Math.max(46,Math.min((tw.clientWidth||390)-46,stg.offsetLeft+x)); car.classList.toggle("back",!!back); car.style.transform=`translate3d(${cx}px,0,0)`; webDraw(stg.offsetLeft+x); beam.style.transform=gd.style.transform=`translate3d(${x}px,0,0)`;
     ta.style.height="36px"; ta.style.height=Math.min(160,ta.scrollHeight)+"px"; ta.scrollTop=ta.scrollHeight; };
-  const upd=()=>{ send.disabled=!ta.value.trim(); cnt.textContent=ta.value.length+" / 1000"; };
+  const upd=()=>{ send.disabled=!ta.value.trim(); cnt.textContent=ta.value.length+" / 1000"; const v=ta.value.trim(); const d=(!v||/[\u0600-\u06FF]/.test(v))?"rtl":"ltr"; if(ta.dir!==d) ta.dir=d; };
   window.openThoughts=id=>{ if(!window.__user){ needLogin(); return; } ac(); sid=id; const b=books().find(x=>x.id===id);
     document.getElementById("twhdr").textContent=b?b.title:""; ta.value=(st(id).notes||""); upd();
     tw.classList.add("on"); requestAnimationFrame(()=>{ tw.classList.add("vis"); lastLine=caret().line; place(true); setTimeout(()=>{ try{ ta.focus({preventScroll:true}); ta.setSelectionRange(ta.value.length,ta.value.length); place(false); }catch(e){} },60); }); };
   const close=()=>{ tw.classList.remove("vis"); ta.blur(); setTimeout(()=>tw.classList.remove("on"),300); };
   ta.addEventListener("input",e=>{ upd(); const {line}=caret(); const nl=line!==lastLine && line>lastLine; lastLine=line; place(nl); if(nl) ding(); else clack();
-    car.classList.add("strike"); clearTimeout(hT); hT=setTimeout(()=>car.classList.remove("strike"),60); });
+    car.classList.add("strike"); clearTimeout(hT); hT=setTimeout(()=>{ car.classList.remove("strike"); },90); });
   ["click","keyup"].forEach(e=>ta.addEventListener(e,()=>{ lastLine=caret().line; place(false); }));
   const seg=document.getElementById("twseg");
   const setMode=m=>{ tw.classList.toggle("light",m==="bright"); seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); try{ localStorage.setItem("inkverse:twmode",m); }catch(e){} };
