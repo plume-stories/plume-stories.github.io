@@ -31,7 +31,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="plũme">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&family=Italiana&family=Special+Elite&family=Reem+Kufi:wght@400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mep&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Reem+Kufi:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
   --bg:#000;--s1:#0a0a0a;--s2:#111;--s3:#171717;--line:#1c1c1c;--line2:#2a2a2a;
@@ -452,13 +455,16 @@ body>header{position:sticky!important;top:0;z-index:6;background:linear-gradient
 /* floating ring of covers  */
 #ring:empty{display:none}
 body.ringon #grid,body.ringon #feat{display:none}
-#ring{position:relative;height:max(460px,calc(100svh - 300px));margin:0 -16px 8px;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden}
+#ring{position:relative;height:max(460px,calc(100svh - 300px));margin:0 -16px 8px;touch-action:none;contain:layout paint;user-select:none;-webkit-user-select:none;overflow:hidden}
 #ring .rst{position:absolute;inset:0 0 60px;perspective:1000px;perspective-origin:50% 20%}
 #ring .rg{position:absolute;left:50%;top:50%;margin-top:-140px;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 #ring .ri{position:absolute;left:-88px;top:0;width:176px;height:250px;cursor:pointer}
 #ring .rf{width:100%;height:100%;border-radius:14px;overflow:hidden;background:#140d1f;box-shadow:0 0 0 .5px rgba(220,200,255,.28);animation:rFloat 5s ease-in-out infinite;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #ring.moving .rf{animation-play-state:paused}
 #ring .rf img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+#ring.off .rf,#ring.off .rgl,#ring.off .rgl *,#ring.off .rgcap,#ring.off .rgcap *{animation-play-state:paused!important}
+#ring canvas.r3{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#ring.gl .rg{visibility:hidden}
 @keyframes rFloat{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-13px,0)}}
 #ring .rgl{position:absolute;left:50%;bottom:118px;width:300px;height:40px;margin-left:-150px;border-radius:50%;background:radial-gradient(closest-side,rgba(155,107,214,.45),transparent);pointer-events:none}
 #ring .rgcap{position:absolute;left:0;right:0;bottom:44px;text-align:center;pointer-events:none}
@@ -478,55 +484,6 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 .twbtn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border-radius:18px!important;font:400 19px "Special Elite","Italiana",serif!important;letter-spacing:.04em;position:relative}
 .twbtn .twico{opacity:.9}
 .twbtn .twdot{position:absolute;top:12px;left:16px;width:7px;height:7px;border-radius:50%;background:#c9a8f0;box-shadow:0 0 8px #c9a8f0}
-#tw{position:fixed;inset:0;z-index:40;background:#0b0a09;color:#efe2c8;display:none;opacity:0;transition:opacity .3s,color .45s}
-#tw.on{display:block}#tw.vis{opacity:1}
-#tw>*{z-index:1}
-#tw .twpaper{position:absolute;z-index:0;left:6px;right:6px;top:calc(max(12px,env(safe-area-inset-top)) + 58px);bottom:-30px;border-radius:50% 50% 0 0 / 38px 38px 0 0;
-  background:radial-gradient(120% 70% at 50% 40%,#3a3530 0%,#24201c 55%,#141210 100%);box-shadow:0 -6px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);overflow:hidden;pointer-events:none}
-#tw .twpaper::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 30%,#f1ebdf 0%,#e9e1d1 60%,#ddd3c0 100%);opacity:0;transition:opacity .45s ease}
-#tw.light .twpaper::after{opacity:1}
-#tw.light{color:#2b2621}
-#tw .twtop{color:#efe2c8!important}
-#tw .twtop{position:absolute;top:max(12px,env(safe-area-inset-top));left:0;right:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
-#tw .twtop button{width:44px;height:44px;border:0;background:none;color:inherit;opacity:.6;font-size:22px;cursor:pointer}
-#tw .twttl{font:400 20px "Special Elite",serif;letter-spacing:.06em;opacity:.55}
-#tw .twcnt{font:12px "Special Elite",monospace;opacity:.4;min-width:44px;text-align:center}
-#tw .twhdr{position:absolute;top:calc(max(12px,env(safe-area-inset-top)) + 70px);left:0;right:0;text-align:center;font:13px "Special Elite","Amiri",serif;opacity:.18}
-#tw .stage{position:absolute;left:22px;right:22px;top:calc(max(12px,env(safe-area-inset-top)) + 100px);height:200px}
-#tw .bm{position:absolute;left:0;right:0;bottom:-24px;height:250px;pointer-events:none}
-#tw .beam{position:absolute;bottom:0;left:0;width:420px;height:220px;margin-left:-210px;will-change:transform;transition:opacity .5s;
-  background:radial-gradient(60% 100% at 50% 100%,rgba(255,240,210,1) 0%,rgba(255,228,186,.75) 18%,rgba(255,214,160,.2) 44%,rgba(255,214,160,0) 64%);
-  -webkit-mask-image:conic-gradient(from -62deg at 50% 100%,transparent 0deg,#000 22deg,#000 102deg,transparent 124deg);mask-image:conic-gradient(from -62deg at 50% 100%,transparent 0deg,#000 22deg,#000 102deg,transparent 124deg)}
-#tw .gd{position:absolute;bottom:0;left:0;width:150px;height:48px;margin-left:-75px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,200,.85),rgba(255,226,180,0));will-change:transform;transition:opacity .5s}
-#tw.light .beam,#tw.light .gd,#tw.light .mist{opacity:0}
-#twta{position:absolute;left:0;right:0;bottom:0;height:36px;max-height:160px;resize:none;border:0;outline:0;background:transparent;padding:0 2px;
-  font:400 21px/1.7 "Special Elite","Reem Kufi",serif;color:#0d0b09;caret-color:#7a2f1e;overflow:hidden;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 55%);mask-image:linear-gradient(to bottom,transparent 0,#000 55%)}
-#twta{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:0 2px!important;min-height:0!important;-webkit-appearance:none;appearance:none}
-#twta{filter:url(#twrough);text-shadow:0 0 .7px rgba(13,11,9,.85),.3px .2px 0 rgba(13,11,9,.35),0 0 1px rgba(255,236,210,.1)}
-#tw.light #twta{color:#2b2621}
-#twta::placeholder{color:#0d0b09}#tw.light #twta::placeholder{color:rgba(43,38,33,.35)}
-#tw .rail{position:absolute;left:0;right:0;top:calc(max(12px,env(safe-area-inset-top)) + 308px);height:60px}
-#tw .rod{position:absolute;left:12px;right:12px;top:22px;height:9px;border-radius:5px;background:linear-gradient(#5a5c60,#2d2f32 55%,#1b1c1e);box-shadow:0 2px 6px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
-#tw .rod::before,#tw .rod::after{content:"";position:absolute;top:-6px;width:10px;height:21px;border-radius:3px;background:linear-gradient(#4a4c50,#202224)}
-#tw .rod::before{left:-3px}#tw .rod::after{right:-3px}
-#tw .car{position:absolute;top:10px;left:0;width:64px;height:30px;margin-left:-32px;will-change:transform;transition:transform .09s cubic-bezier(.3,1.4,.5,1)}
-#tw .car.back{transition:transform .4s cubic-bezier(.25,.9,.3,1)}
-#tw .car .cb{position:absolute;inset:0;border-radius:12px;background:linear-gradient(#5d6448,#3b402c 60%,#2a2e20);box-shadow:0 6px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;gap:5px}
-#tw .car .cb i{width:5px;height:5px;border-radius:50%;background:#c86f2d;box-shadow:0 0 6px #ff9a4a}
-#tw .car .cb i+i{background:#8fd16b;box-shadow:0 0 6px #9fe07a}
-#tw .car .ham{position:absolute;left:50%;top:-20px;width:3px;height:18px;margin-left:-1.5px;background:linear-gradient(#bbb,#666);border-radius:2px;transition:transform .06s}
-#tw .car .ham::before{content:"";position:absolute;top:-2px;left:-6px;width:15px;height:4px;border-radius:2px;background:#ddd}
-#tw .car.strike .ham{transform:translateY(-5px)}
-#tw .mist{position:absolute;left:-30px;right:-30px;top:calc(max(12px,env(safe-area-inset-top)) + 296px);height:80px;pointer-events:none;opacity:.3;transition:opacity .5s}
-#tw .mist i{position:absolute;width:180px;height:38px;border-radius:50%;background:radial-gradient(closest-side,rgba(220,215,205,.16),rgba(220,215,205,0));animation:twDrift 9s ease-in-out infinite alternate}
-#tw .mist i:nth-child(1){left:0;top:10px}#tw .mist i:nth-child(2){left:38%;top:26px;animation-duration:11s}#tw .mist i:nth-child(3){right:0;top:6px;animation-duration:13s}
-@keyframes twDrift{to{transform:translate3d(40px,-6px,0)}}
-#tw .twbar>span{flex:1}
-#tw .twbar{position:absolute;left:22px;right:22px;top:calc(max(12px,env(safe-area-inset-top)) + 384px);display:flex;align-items:center;justify-content:space-between}
-#tw .twsend{height:44px;padding:0 24px;border-radius:14px;border:0;background:#e9e1d1;color:#1e1b17;font:16px "Special Elite","Amiri",serif;box-shadow:0 6px 14px rgba(0,0,0,.35);cursor:pointer}
-#tw .twsend[disabled]{opacity:.35}
-#tw .twmode{width:44px;height:44px;border-radius:50%;border:0;background:none;color:inherit;opacity:.55;font-size:20px}
 
 /* new story in the ring: first in front, silver double frame, glow, ribbon, shine */
 #ring .rf{position:relative}
@@ -549,22 +506,7 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
 #ring.flow .ri{transition:none}
 #ring.flow .rgl{opacity:.6}
 
-#tw .twseg{display:flex;padding:3px;border-radius:999px;background:rgba(239,226,200,.08);border:.5px solid rgba(239,226,200,.18)}
-#tw .twseg button{height:36px;padding:0 14px;border:0;border-radius:999px;background:none;color:inherit;opacity:.55;font:14px "Special Elite",serif;letter-spacing:.04em;cursor:pointer;transition:background .25s,opacity .25s}
-#tw .twseg button.on{opacity:1;background:rgba(239,226,200,.16)}
-#tw.light .twseg{background:rgba(43,38,33,.06);border-color:rgba(43,38,33,.18)}
-#tw.light .twseg button.on{background:rgba(43,38,33,.12)}
 
-#tw.light #twta{caret-color:transparent}
-
-
-/* old cobweb gauze on the rod: soft torn wisps, some draped at the ends, some dragged behind the carriage */
-#tw .gauze{position:absolute;left:0;top:-30px;width:100%;height:120px;pointer-events:none;overflow:visible;color:rgba(238,234,226,1)}
-#tw .gauze path{fill:none;stroke:currentColor;stroke-linecap:round}
-#tw .gauze .sh{fill:currentColor;stroke:none}
-#tw .gzs{opacity:.5}
-#tw.light .gauze{color:rgba(80,72,62,1)}
-#tw.light .gzs{opacity:.28}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Plũme", "url": "https://plumestories.pages.dev/", "inLanguage": "ar", "description": "Plũme — مكتبة قصص قصيرة بالعربي: غموض، تشويق، وخيال علمي. اقرأ مجانًا من جوالك.", "hasPart": [{"@type": "ShortStory", "name": "رهْن الدّيْن", "url": "https://plumestories.pages.dev/?story=rahn-addayn", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/rahn-addayn.jpg"}, {"@type": "ShortStory", "name": "وهْج..", "url": "https://plumestories.pages.dev/?story=laqta-nadira", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/laqta-nadira.jpg"}, {"@type": "ShortStory", "name": "حظٌّ عاثر", "url": "https://plumestories.pages.dev/?story=tawqeet-sayyi", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/tawqeet-sayyi.jpg"}, {"@type": "ShortStory", "name": "قطعة جريدة", "url": "https://plumestories.pages.dev/?story=qitat-jareeda", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/qitat-jareeda.jpg"}, {"@type": "ShortStory", "name": "معطف ملطخ", "url": "https://plumestories.pages.dev/?story=maataf-mulattakh", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/maataf-mulattakh.jpg"}, {"@type": "ShortStory", "name": "الليله ذاتَها…", "url": "https://plumestories.pages.dev/?story=al-laylah-dhatuha", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/al-laylah-dhatuha.jpg"}]}</script>
 </head>
@@ -607,16 +549,6 @@ body.ringon .scrim.on .modal{animation:popIn .42s cubic-bezier(.2,.9,.25,1.12) b
   <div class="grid" id="grid"></div>
 </main>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="twrough" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter></svg>
-<div id="tw" role="dialog" aria-label="Thoughts" dir="rtl">
-  <div class="twpaper" aria-hidden="true"></div>
-  <div class="twtop"><button id="twx" aria-label="Back">→</button><span class="twttl" dir="ltr">Thoughts</span><span class="twcnt" id="twcnt" dir="ltr">0 / 1000</span></div>
-  <div class="twhdr" id="twhdr"></div>
-  <div class="stage" id="twst"><div class="bm"><div class="beam" id="twbeam"></div><div class="gd" id="twgd"></div></div><textarea id="twta" maxlength="1000" dir="rtl" placeholder="ابدأ هنا."></textarea></div>
-  <div class="mist"><i></i><i></i><i></i></div>
-  <div class="rail"><svg class="gauze" id="twgz" aria-hidden="true"><defs><filter id="gzf" x="-10%" y="-40%" width="120%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".015 .22" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/><feGaussianBlur stdDeviation=".7"/></filter></defs><g filter="url(#gzf)"><g class="gzs" id="gzs"></g></g></svg><div class="rod"></div><div class="car" id="twcar"><div class="ham"></div><div class="cb"><i></i><i></i></div></div></div>
-  <div class="twbar"><button class="twsend" id="twsend" disabled>أرسل</button><span></span><div class="twseg" id="twseg" role="group" aria-label="Mode"><button data-m="dark" class="on">Dark</button><button data-m="bright">Bright</button></div></div>
-</div>
 <div class="scrim" id="scrim"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -1057,10 +989,68 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
       it.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg)`;
       it.style.zIndex=String(1000-Math.round(a*10)); it.style.opacity = a>8 ? "0" : "1"; it.firstChild.style.opacity="1"; });
     if(f!==front && cap){ front=f; cap.textContent=items[f].dataset.t; el.classList.toggle("fnew",items[f].classList.contains("rnew")); } };
-  const draw=()=>{ const rg=el.querySelector(".rg"); if(!rg||!items.length) return; if(isFlow()) return drawFlow(rg); rg.style.transform=`translate3d(0,0,${-R}px) rotateX(-9deg) rotateY(${ang}deg)`;
+  // WebGL ring (owner preview): one canvas, GPU draws all covers; DOM ring hidden
+  const GL={on:false};
+  GL.init=()=>{ GL.on=false; el.classList.remove("gl"); if(GL.raf){cancelAnimationFrame(GL.raf);GL.raf=0;}
+    const want=isOwner()||/[?&]gl=1/.test(location.search); if(!want||isFlow()||!items.length) return;
+    const rst=el.querySelector(".rst"); if(!rst) return;
+    let cv=rst.querySelector("canvas.r3"); if(!cv){ cv=document.createElement("canvas"); cv.className="r3"; rst.appendChild(cv); }
+    const g=GL.g&&GL.cv===cv?GL.g:cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});
+    if(!g){ cv.remove(); return; }
+    if(GL.cv!==cv){ GL.cv=cv; GL.g=g; GL.tex={};
+      const sh=(ty,src)=>{ const s=g.createShader(ty); g.shaderSource(s,src); g.compileShader(s); return s; };
+      const pr=g.createProgram();
+      g.attachShader(pr,sh(g.VERTEX_SHADER,"attribute vec4 p;attribute vec2 u;uniform vec2 S;varying vec2 v;void main(){v=u;gl_Position=vec4((p.x/S.x*2.-1.)*p.w,(1.-p.y/S.y*2.)*p.w,p.z*p.w,p.w);}"));
+      g.attachShader(pr,sh(g.FRAGMENT_SHADER,"precision mediump float;varying vec2 v;uniform sampler2D T;uniform vec4 C;uniform float H;void main(){vec2 q=v*vec2(176.,250.);vec2 d=abs(q-vec2(88.,125.))-vec2(74.,111.);float r=length(max(d,0.))+min(max(d.x,d.y),0.)-14.;float a=clamp(.5-r,0.,1.);vec4 c=H>.5?texture2D(T,C.xy+v*C.zw):vec4(.078,.051,.122,1.);float e=clamp(1.-abs(r+.6),0.,1.)*.28;c.rgb=mix(c.rgb,vec3(.86,.78,1.),e);gl_FragColor=vec4(c.rgb*a,a);}"));
+      g.linkProgram(pr); g.useProgram(pr); GL.pr=pr;
+      GL.lp=g.getAttribLocation(pr,"p"); GL.lu=g.getAttribLocation(pr,"u");
+      GL.uS=g.getUniformLocation(pr,"S"); GL.uC=g.getUniformLocation(pr,"C"); GL.uH=g.getUniformLocation(pr,"H");
+      GL.bp=g.createBuffer(); GL.bu=g.createBuffer();
+      g.bindBuffer(g.ARRAY_BUFFER,GL.bu); g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,1,0,1,1,0,0,1,1,0,1]),g.STATIC_DRAW);
+      g.enableVertexAttribArray(GL.lu); g.vertexAttribPointer(GL.lu,2,g.FLOAT,false,0,0);
+      g.enableVertexAttribArray(GL.lp);
+      g.enable(g.DEPTH_TEST); g.depthFunc(g.LEQUAL); g.enable(g.BLEND); g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+    }
+    // textures
+    items.forEach(it=>{ const id=it.dataset.id; if(GL.tex[id]) return; const im=new Image(); const T=GL.tex[id]={t:null,c:[0,0,1,1]};
+      const up=()=>{ const g=GL.g; const tx=g.createTexture(); g.bindTexture(g.TEXTURE_2D,tx);
+        g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false); g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);
+        g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+        g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);
+        const ar=im.naturalWidth/im.naturalHeight, tr=176/250; T.c = ar>tr ? [(1-tr/ar)/2,0,tr/ar,1] : [0,(1-ar/tr)/2,1,ar/tr]; T.t=tx; };
+      im.onload=up; im.onerror=()=>{ im.onerror=null; im.src="stories/"+id+".jpg"; };
+      im.src="stories/t/"+id+".jpg"; });
+    GL.size=()=>{ const r=GL.cv.getBoundingClientRect(), dpr=Math.min(2,window.devicePixelRatio||1); GL.W=r.width; GL.H=r.height;
+      const w=Math.round(r.width*dpr), h=Math.round(r.height*dpr); if(GL.cv.width!==w||GL.cv.height!==h){ GL.cv.width=w; GL.cv.height=h; } GL.g.viewport(0,0,w,h); };
+    GL.size(); GL.on=true; el.classList.add("gl"); GL.t0=performance.now(); GL.ph=0; GL.lt=GL.t0;
+    const fr=now=>{ GL.raf=requestAnimationFrame(fr); if(!GL.on||document.hidden||el.classList.contains("off")) return; GL.render(now); };
+    GL.raf=requestAnimationFrame(fr); };
+  GL.render=now=>{ const g=GL.g, W=GL.W, H=GL.H; if(!W) return;
+    const dt=Math.min(50,now-GL.lt); GL.lt=now; if(!el.classList.contains("moving")) GL.ph+=dt;
+    g.clearColor(0,0,0,0); g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT); g.uniform2f(GL.uS,W,H);
+    const ox=W/2, oy=H*0.2, D=1000, gx=W/2, gy=H/2-140, cx=Math.cos(-9*Math.PI/180), sx=Math.sin(-9*Math.PI/180);
+    items.forEach((it,i)=>{ const T=GL.tex[it.dataset.id]; const ph=((GL.ph/1000+(i*0.71)%5)/5)*2*Math.PI;
+      const bob=-13*(0.5-0.5*Math.cos(ph)); const th=(ang-i*step)*Math.PI/180, ct=Math.cos(th), st=Math.sin(th);
+      const cn=[[-88,0],[88,0],[88,250],[-88,250]];
+      // build two triangles (u order 00,10,11,00,11,01)
+      const V=[]; for(let k=0;k<4;k++){ const lx=cn[k][0], ly=cn[k][1]+bob, lz=R;
+        let x=lx*ct+lz*st, z=-lx*st+lz*ct, y=ly; const y2=y*cx-z*sx, z2=y*sx+z*cx; z=z2-R; y=y2;
+        const X=gx+x, Y=gy+y, w=(D-z)/D; V.push([ox*w+(X-ox), oy*w+(Y-oy), -z/4000, w]); }
+      const ord=[0,1,2,0,2,3], arr=new Float32Array(24); ord.forEach((k,j)=>{ const q=V[k]; arr[j*4]=q[0]/q[3]; arr[j*4+1]=q[1]/q[3]; arr[j*4+2]=q[2]; arr[j*4+3]=q[3]; });
+      g.bindBuffer(g.ARRAY_BUFFER,GL.bp); g.bufferData(g.ARRAY_BUFFER,arr,g.DYNAMIC_DRAW); g.vertexAttribPointer(GL.lp,4,g.FLOAT,false,0,0);
+      if(T&&T.t){ g.bindTexture(g.TEXTURE_2D,T.t); g.uniform4f(GL.uC,T.c[0],T.c[1],T.c[2],T.c[3]); g.uniform1f(GL.uH,1); } else g.uniform1f(GL.uH,0);
+      g.drawArrays(g.TRIANGLES,0,6); }); };
+  window.addEventListener("resize",()=>{ if(GL.on) GL.size(); });
+  // pause everything in the ring while it is off screen or covered (reader, story card, Thoughts)
+  const cov=()=>{ const r=document.getElementById("reader"), tw=document.getElementById("tw");
+    return (r&&r.classList.contains("on"))||(tw&&tw.classList.contains("on")); };
+  let vis=true; const upOff=()=>{ const off=!vis||cov(); if(off!==el.classList.contains("off")) el.classList.toggle("off",off); };
+  if("IntersectionObserver" in window) new IntersectionObserver(es=>{ vis=es[0].isIntersecting; upOff(); }).observe(el);
+  new MutationObserver(upOff).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"]});
+  const draw=()=>{ const rg=el.querySelector(".rg"); if(!rg||!items.length) return; if(isFlow()) return drawFlow(rg); if(!GL.on) rg.style.transform=`translate3d(0,0,${-R}px) rotateX(-9deg) rotateY(${ang}deg)`;
     let f=0,best=1e9;
     items.forEach((it,i)=>{ const a=norm(ang-i*step), c=Math.cos(a*Math.PI/180), d=Math.min(a,360-a);
-      const ov=(0.28+0.72*((c+1)/2)**1.7).toFixed(2); if(it.__o!==ov){ it.__o=ov; it.firstChild.style.opacity=ov; } if(d<best){best=d;f=i;} });
+      if(d<best){best=d;f=i;} });
     if(f!==front && cap){ front=f; cap.textContent=items[f].dataset.t; el.classList.toggle("fnew",items[f].classList.contains("rnew")); } };
   const loop=()=>{ raf=0; if(drag){ draw(); return; }
     if(Math.abs(vel)>0.3 && !(isFlow() && (ang<0||ang>(items.length-1)*step))){ vel=Math.max(-9,Math.min(9,vel)); ang+=vel; vel*=0.92; draw(); raf=requestAnimationFrame(loop); return; }
@@ -1069,7 +1059,7 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
   window.ringInit=()=>{ items=[...el.querySelectorAll(".ri")]; cap=el.querySelector(".rgcap h4"); front=-1; if(!items.length) return;
     step=360/items.length; R=Math.round(88/Math.tan(Math.PI/items.length))+50;
     items.forEach((it,i)=>{ if(!isFlow()) it.style.transform=`rotateY(${-i*step}deg) translate3d(0,0,${R}px)`; it.firstChild.style.animationDelay=(-(i*0.71)%5).toFixed(2)+"s"; });
-    ang=Math.round(ang/step)*step; if(isFlow()) ang=Math.max(0,Math.min((items.length-1)*step,ang)); draw();
+    ang=Math.round(ang/step)*step; if(isFlow()) ang=Math.max(0,Math.min((items.length-1)*step,ang)); draw(); try{ GL.init(); }catch(_){ GL.on=false; el.classList.remove("gl"); }
     if(!isFlow() && !window.__ringIntro && items[0] && items[0].classList.contains("rnew")){ window.__ringIntro=1; intro(); } };
   // intro: the ring spins in once and lands on the new story
   let tw0=0;
@@ -1077,73 +1067,25 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
     const ease=x=>1-Math.pow(1-x,4);
     const f=now=>{ if(!tw0) return; const k=Math.min(1,(now-t0)/dur); ang=from*(1-ease(k)); draw(); if(k<1) requestAnimationFrame(f); else { tw0=0; ang=0; draw(); el.classList.add("land"); setTimeout(()=>el.classList.remove("land"),900); } };
     setTimeout(()=>requestAnimationFrame(f),350); };
-  el.addEventListener("pointerdown",e=>{ if(!items.length) return; tw0=0; drag={x:e.clientX,y:e.clientY,a:ang,lx:e.clientX,lt:performance.now(),moved:false,v:false}; vel=0; },{passive:true});
+  el.addEventListener("pointerdown",e=>{ if(!items.length) return; tw0=0; drag={x:e.clientX,y:e.clientY,a:ang,lx:e.clientX,lt:performance.now(),moved:false,v:false,hist:[[performance.now(),e.clientX]]}; vel=0; try{ el.setPointerCapture(e.pointerId); }catch(_){} },{passive:true});
   el.addEventListener("pointermove",e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.moved){ if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){ drag=null; return; } if(Math.abs(dx)<6) return; drag.moved=true; }
-    const k=isFlow()?step/100:0.28, now=performance.now(); vel=(e.clientX-drag.lx)*k/Math.max(1,(now-drag.lt)/16); drag.lx=e.clientX; drag.lt=now; ang=drag.a+dx*k;
+    const k=isFlow()?step/100:0.28, now=performance.now(); drag.hist.push([now,e.clientX]); while(drag.hist.length>2 && now-drag.hist[0][0]>80) drag.hist.shift(); const h0=drag.hist[0]; vel=(e.clientX-h0[1])*k/Math.max(1,(now-h0[0])/16); drag.lx=e.clientX; drag.lt=now; ang=drag.a+dx*k;
     if(isFlow()){ const mx=(items.length-1)*step; if(ang<0) ang*=0.35; else if(ang>mx) ang=mx+(ang-mx)*0.35; } kick(); },{passive:true});
   el.addEventListener("pointerup",e=>{ if(!drag) return; const d=drag; drag=null;
     if(!d.moved && front>=0){ const r=el.getBoundingClientRect(), x=e.clientX-(r.left+r.width/2), y=e.clientY-r.top;
-      if(y>30 && y<r.height-90){ if(Math.abs(x)<90){ try{ openBook(items[front].dataset.id); }catch(_){} } else { vel=0; ang+= (x<0?1:-1)*step; } } }
+      if(y>30 && y<r.height-90){ if(Math.abs(x)<90){ const id=items[front].dataset.id; window.__ringTap=performance.now(); setTimeout(()=>{ try{ openBook(id); }catch(_){} },0); } else { vel=0; ang+= (x<0?1:-1)*step; } } }
     kick(); });
   el.addEventListener("pointercancel",()=>{ drag=null; kick(); });
+  // the tap that opens the card must not also "click" the button that pops up under the finger (e.g. Read)
+  document.addEventListener("click",e=>{ if(window.__ringTap && performance.now()-window.__ringTap<600 && !el.contains(e.target)){ e.stopPropagation(); e.preventDefault(); } },true);
 })();
 
-// ---- Thoughts: typewriter overlay  ----
-(()=>{ const tw=document.getElementById("tw"), ta=document.getElementById("twta"), car=document.getElementById("twcar"), beam=document.getElementById("twbeam"), gd=document.getElementById("twgd"),
-    stg=document.getElementById("twst"), send=document.getElementById("twsend"), cnt=document.getElementById("twcnt");
-  let sid=null, lastLine=0, hT=0;
-  // typewriter sounds, synthesized (no files): key clack, ding at new line, carriage return on send
-  let AC=null, NB=null;
-  const ac=()=>{ try{ if(!AC){ const C=window.AudioContext||window.webkitAudioContext; if(!C) return null; AC=new C();
-      NB=AC.createBuffer(1,Math.floor(AC.sampleRate*0.4),AC.sampleRate); const d=NB.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }
-      if(AC.state==="suspended") AC.resume(); return AC; }catch(e){ return null; } };
-  const noise=(t0,dur,f,q,g,type)=>{ const s=AC.createBufferSource(); s.buffer=NB; const bp=AC.createBiquadFilter(); bp.type=type||"bandpass"; bp.frequency.value=f; bp.Q.value=q;
-    const v=AC.createGain(); v.gain.setValueAtTime(g,t0); v.gain.exponentialRampToValueAtTime(0.0008,t0+dur); s.connect(bp).connect(v).connect(AC.destination); s.start(t0,Math.random()*0.3,dur+0.02); };
-  const clack=()=>{ const c=ac(); if(!c) return; const t0=c.currentTime, r=0.9+Math.random()*0.25;
-    noise(t0,0.035,2600*r,1.4,0.55); noise(t0+0.004,0.06,900*r,0.9,0.35);
-    const o=c.createOscillator(), v=c.createGain(); o.type="square"; o.frequency.setValueAtTime(150*r,t0); o.frequency.exponentialRampToValueAtTime(60,t0+0.05);
-    v.gain.setValueAtTime(0.12,t0); v.gain.exponentialRampToValueAtTime(0.0008,t0+0.06); o.connect(v).connect(c.destination); o.start(t0); o.stop(t0+0.07); };
-  const ding=()=>{ const c=ac(); if(!c) return; const t0=c.currentTime; [2093,4186].forEach((f,i)=>{ const o=c.createOscillator(), v=c.createGain(); o.type="sine"; o.frequency.value=f;
-    v.gain.setValueAtTime(i?0.05:0.16,t0); v.gain.exponentialRampToValueAtTime(0.0008,t0+1.1); o.connect(v).connect(c.destination); o.start(t0); o.stop(t0+1.2); }); };
-  const zip=()=>{ const c=ac(); if(!c) return; const t0=c.currentTime; for(let k=0;k<9;k++) noise(t0+k*0.035,0.03,1800+k*90,2,0.18); noise(t0+0.34,0.08,700,1,0.5); };
-  const mir=document.createElement("div"); Object.assign(mir.style,{position:"fixed",visibility:"hidden",whiteSpace:"pre-wrap",wordWrap:"break-word",top:"0",left:"0",pointerEvents:"none",zIndex:"-1"}); document.body.appendChild(mir);
-  const caret=()=>{ const cs=getComputedStyle(ta); ["font","letterSpacing","padding","boxSizing","lineHeight","direction"].forEach(k=>mir.style[k]=cs[k]);
-    mir.style.width=ta.clientWidth+"px"; mir.dir=ta.dir||"rtl";
-    mir.textContent=ta.value.slice(0,ta.selectionStart); const mk=document.createElement("span"); mk.textContent="\u200b"; mir.appendChild(mk);
-    const mr=mir.getBoundingClientRect(), r=mk.getBoundingClientRect(); return {x:r.left-mr.left, line:Math.round((r.top-mr.top)/parseFloat(cs.lineHeight))}; };
-  const gzS=document.getElementById("gzs"), gzSvg=document.getElementById("twgz");
-  const Y=44; // rod centre inside the gauze svg
-  const P=(d,w,o)=>`<path d="${d}" stroke-width="${w}" opacity="${o}"/>`, SH=(d,o)=>`<path class="sh" d="${d}" opacity="${o}"/>`;
-  // static wisps draped over both rod ends
-  const drawEnds=()=>{ const W=gzSvg.clientWidth||360, R=W-12; let h="";
-    for(const [x,dir] of [[12,1],[R,-1]]){ const X=v=>x+dir*v;
-      h+=SH(`M${X(0)} ${Y-4}C${X(20)} ${Y+8} ${X(34)} ${Y+30} ${X(30)} ${Y+52}C${X(22)} ${Y+36} ${X(10)} ${Y+22} ${X(0)} ${Y+6}Z`,.10);
-      h+=P(`M${X(0)} ${Y-2}C${X(18)} ${Y+10} ${X(30)} ${Y+30} ${X(28)} ${Y+50}`,1.6,.55);
-      h+=P(`M${X(2)} ${Y+2}C${X(26)} ${Y+6} ${X(46)} ${Y+24} ${X(54)} ${Y+42}`,1.1,.45);
-      h+=P(`M${X(0)} ${Y-6}C${X(16)} ${Y-20} ${X(40)} ${Y-22} ${X(62)} ${Y-10}`,1,.35);
-      h+=P(`M${X(4)} ${Y+4}C${X(40)} ${Y+2} ${X(70)} ${Y+10} ${X(96)} ${Y+6}`,.8,.3); }
-    gzS.innerHTML=h; };
-  const webDraw=()=>{ if(!gzS.firstChild) drawEnds(); };
-  const place=back=>{ const {x}=caret(); const cx=Math.max(46,Math.min((tw.clientWidth||390)-46,stg.offsetLeft+x)); car.classList.toggle("back",!!back); car.style.transform=`translate3d(${cx}px,0,0)`; webDraw(stg.offsetLeft+x); beam.style.transform=gd.style.transform=`translate3d(${x}px,0,0)`;
-    ta.style.height="36px"; ta.style.height=Math.min(160,ta.scrollHeight)+"px"; ta.scrollTop=ta.scrollHeight; };
-  const upd=()=>{ send.disabled=!ta.value.trim(); cnt.textContent=ta.value.length+" / 1000"; const v=ta.value.trim(); const d=(!v||/[\u0600-\u06FF]/.test(v))?"rtl":"ltr"; if(ta.dir!==d) ta.dir=d; };
-  window.openThoughts=id=>{ if(!window.__user){ needLogin(); return; } ac(); sid=id; const b=books().find(x=>x.id===id);
-    document.getElementById("twhdr").textContent=b?b.title:""; ta.value=(st(id).notes||""); upd();
-    tw.classList.add("on"); requestAnimationFrame(()=>{ tw.classList.add("vis"); lastLine=caret().line; place(true); setTimeout(()=>{ try{ ta.focus({preventScroll:true}); ta.setSelectionRange(ta.value.length,ta.value.length); place(false); }catch(e){} },60); }); };
-  const close=()=>{ tw.classList.remove("vis"); ta.blur(); setTimeout(()=>tw.classList.remove("on"),300); };
-  ta.addEventListener("input",e=>{ upd(); const {line}=caret(); const nl=line!==lastLine && line>lastLine; lastLine=line; place(nl); if(nl) ding(); else clack();
-    car.classList.add("strike"); clearTimeout(hT); hT=setTimeout(()=>{ car.classList.remove("strike"); },90); });
-  ["click","keyup"].forEach(e=>ta.addEventListener(e,()=>{ lastLine=caret().line; place(false); }));
-  const seg=document.getElementById("twseg");
-  const setMode=m=>{ tw.classList.toggle("light",m==="bright"); seg.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m)); try{ localStorage.setItem("inkverse:twmode",m); }catch(e){} };
-  seg.onclick=e=>{ const b=e.target.closest("button"); if(b) setMode(b.dataset.m); };
-  try{ setMode(localStorage.getItem("inkverse:twmode")||"dark"); }catch(e){}
-  document.getElementById("twx").onclick=()=>{ if(sid){ st(sid).notes=ta.value; save(); } close(); if(sid) openBook(sid); };
-  send.onclick=()=>{ if(!sid||!ta.value.trim()) return; zip(); st(sid).notes=ta.value.trim(); save(); sendNote(sid); car.classList.add("back"); car.style.transform="translate3d(22px,0,0)";
-    setTimeout(()=>{ close(); openBook(sid); toast("Sent to the writer ✦"); },380); };
-  addEventListener("resize",()=>{ if(tw.classList.contains("on")) place(false); });
-})();
+// ---- Thoughts: loaded on demand (thoughts.js) ----
+(()=>{ let p=null; const load=()=>p||(p=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="thoughts.js?v=2"; s.onload=ok; s.onerror=()=>{p=null;no();}; document.head.appendChild(s); }));
+  const stub=id=>{ if(!window.__user){ needLogin(); return; } load().then(()=>{ if(window.openThoughts!==stub) window.openThoughts(id); }).catch(()=>toast("Check your connection")); };
+  window.openThoughts=stub; window.__loadThoughts=load;
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,2500)); window.addEventListener("load",()=>idle(()=>load().catch(()=>{}),{timeout:4000})); })();
 // ---- splash screen ----
 (()=>{ const sp=$("splash"); if(!sp) return;
   let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add("out"); setTimeout(()=>sp.remove(),1000); setTimeout(()=>{ try{ if(!(window.showMoved&&window.showMoved())) window.showWelcome&&window.showWelcome(); }catch(e){} },450); };
