@@ -418,7 +418,7 @@ body>header{background:transparent!important;border-bottom:0!important;-webkit-b
 .bans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:0;padding-bottom:110px}
 .bans .ban{aspect-ratio:1/1;border-radius:16px}
 .ban .bbg{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) saturate(1.2);opacity:.45;transform:translateZ(0)}
-.bans .ban .bimg{object-fit:contain;object-position:center;inset:0}
+.bans .ban .bimg{object-fit:cover;object-position:center;inset:0}
 .bans .ban.fill .bimg{object-fit:cover}
 .ban .bbg.inv{filter:invert(1) blur(18px)}
 .bans .ban .bshade{background:linear-gradient(to top,rgba(18,8,32,.95),rgba(18,8,32,.15) 45%,transparent 60%)}
@@ -472,6 +472,12 @@ body.ringon #grid,body.ringon #feat{display:none}
 #ring .rhint{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:11px;color:rgba(220,205,245,.4);pointer-events:none}
 
 /* ring mode : story card pops out in the middle instead of sliding up */
+/* story card slides up from the bottom */
+body:not(.ringon) .scrim{align-items:flex-end!important;padding:0!important}
+body:not(.ringon) .modal{margin:0 6px!important;border-radius:34px 34px 0 0!important;max-height:88vh}
+body:not(.ringon) .scrim.on{animation:scrIn .28s ease-out both}
+body:not(.ringon) .scrim.on .modal{animation:sheetUp .46s cubic-bezier(.22,1,.36,1) both}
+@keyframes sheetUp{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,0,0)}}
 body.ringon .scrim{align-items:center!important;padding:16px!important}
 body.ringon .modal{border-radius:30px!important;margin:0!important;max-height:84vh}
 body.ringon .modal::before{display:none}
@@ -605,6 +611,7 @@ const store = {
 let state = store.get("state",{});
 let view = {shelf:"all",q:"",genre:"",sort:"recent"};
 let BOOKS = [], LOADED = false;
+window.RING_ON = false; // 3D ring library off: classic banner + square tiles
 const OWNER = "alkafabuali@gmail.com";
 const isOwner = () => !!(window.__user && (window.__user.email||"").toLowerCase()===OWNER);
 const myEmail = () => ((window.__user||{}).email||"").toLowerCase();
@@ -708,7 +715,7 @@ function render(){
     return `<div class="ban card${b.draft?" isdraft":""}${big?" big":""}${b.fill?" fill":""}" data-id="${esc(b.id)}"${h?` style="height:${h}px"`:""}>${img?(big?"":`<img class="bbg${b.coverInvert?" inv":""}" src="${encodeURI(img)}" alt="" aria-hidden="true">`)+`<img class="bimg${b.coverInvert?" inv":""}" src="${encodeURI(img)}" alt="">`:""}<div class="bshade"></div>${tag}${st0.shelf==="done"?`<span class="bdone">${I.check}</span>`:""}${st0.fav?`<span class="bfav">♥</span>`:""}${big?`<div class="bnew">NEW</div>`:""}<div class="btx"><div class="bt" dir="auto">${esc(b.title)}</div></div></div>`; };
   const setH=(el,h)=>{ if(el.__h!==h){ el.innerHTML=h; el.__h=h; } };
   setH($("feat"), fb ? banHTML(fb,230,true) : "");
-  try{ const rl0 = (LOADED && !view.q) ? filtered().filter(b=>b.cover) : [], rl = [...rl0.filter(b=>b.new&&!b.draft), ...rl0.filter(b=>!(b.new&&!b.draft))];
+  try{ const rl0 = (window.RING_ON && LOADED && !view.q) ? filtered().filter(b=>b.cover) : [], rl = [...rl0.filter(b=>b.new&&!b.draft), ...rl0.filter(b=>!(b.new&&!b.draft))];
     const rh = rl.length>2 ? `<div class="rst"><div class="rg">${rl.map(b=>`<div class="ri${b.new&&!b.draft&&!(state[b.id]||{}).opened?" rnew":""}" data-id="${esc(b.id)}" data-t="${esc(b.title)}"><div class="rf"><img src="stories/t/${encodeURIComponent(b.id)}.jpg" onerror="this.onerror=null;this.src='${encodeURI(b.cover)}'" alt="" draggable="false" decoding="async"></div></div>`).join("")}</div></div><div class="rgl"></div><div class="rgcap"><h4 dir="auto"></h4><p class="rgnew">✦ جديدة</p></div>` : "";
     document.body.classList.toggle("ringon", !!rh);
     if($("ring").__h!==rh){ $("ring").innerHTML=rh; $("ring").__h=rh; window.ringInit&&window.ringInit(); } }catch(e){}
@@ -992,7 +999,7 @@ addEventListener("offline",()=>{ try{ toast("Offline ✦ saved stories still ope
   // WebGL ring (owner preview): one canvas, GPU draws all covers; DOM ring hidden
   const GL={on:false};
   GL.init=()=>{ GL.on=false; el.classList.remove("gl"); if(GL.raf){cancelAnimationFrame(GL.raf);GL.raf=0;}
-    const want=isOwner()||/[?&]gl=1/.test(location.search); if(!want||isFlow()||!items.length) return;
+    const want=!/[?&]gl=0/.test(location.search); if(!want||isFlow()||!items.length) return;
     const rst=el.querySelector(".rst"); if(!rst) return;
     let cv=rst.querySelector("canvas.r3"); if(!cv){ cv=document.createElement("canvas"); cv.className="r3"; rst.appendChild(cv); }
     const g=GL.g&&GL.cv===cv?GL.g:cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});
