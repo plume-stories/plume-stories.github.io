@@ -59,6 +59,18 @@ Every push to `main` is the release; friends get it at the same link automatical
 - Reader scroll handler is passive + one rAF per frame.
 - Checkpoint before Phase 1: git tag `pre-phase1`.
 
+## CSS (Phase 2.5 cleanup, Dec 2026)
+- Three style layers remain in order: base, `#ios27` (glass), `#purpletheme` (identity). Later layers deliberately restyle earlier ones; don't merge them blindly.
+- Obsolete selectors (old admin bar, old featured banner, form fields, PDF bookmark) were removed; `!important` went 154 → 62. The remaining ones are needed: they beat inline styles, keep base borders over `:hover`/`:focus` rules, or sit on states not covered by tests (splash, `.btn.on`, `#a2hs .go`).
+- **Not tested in Phase 2.5:** the writer dashboard (`openDash`) — it needs a live Firebase connection that the test environment can't reach. None of the selectors changed in the cleanup target the dashboard, but check it by eye after future CSS work. Rollback reference for this cleanup: commit `3a64485`.
+- Before removing any `!important`, check the element in hover/focus/active too (a base `!important` can be what keeps a `:hover` rule from applying).
+
+## Motion (Phase 3)
+- Motion tokens live at the top of `<style id="purpletheme">` (`:root`): `--ease-standard`, `--ease-emphasized`, `--ease-exit`, `--dur-press/.12s`, `--dur-quick/.25s`, `--dur-base/.35s`, `--dur-sheet/.46s`, `--dur-panel/.5s`. Use them for new motion; small deliberate differences (font pop-over .3s, tile fade .45s) are kept on purpose.
+- Reduced motion (`prefers-reduced-motion`) collapses animations/transitions to 1ms — owner-only (`html.ns`) while Phase 3 is being tested.
+- **A1 card closing (owner preview):** `closeModal()` adds `.closing` to `#scrim`; the card runs `sheetDown` (the exact reverse of `sheetUp`, `--dur-sheet-out` .38s, `--ease-emphasized-out`) while the backdrop fades with it, then `on` is removed on `animationend` (900ms fallback). While closing, the card ignores taps; reopening cancels the close; background sync must treat a `.closing` card as closed. Guests and ring mode still close instantly.
+- Phase 3 rollback reference: `72ba1c5` (production before Phase 3).
+
 ## Checks before pushing
 - `node -e` parse every inline `<script>` (no build step catches syntax errors).
 - Screenshot at 390×844 with Playwright when UI changes.
