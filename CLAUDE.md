@@ -24,7 +24,7 @@ Every push to `main` is the release; friends get it at the same link automatical
   `fill: true` makes the cover fill its square tile (default shows the whole cover).
   `new: true` shows the gold «جديد» badge until the reader opens it — move it to the newest story.
 - `stories/<id>.txt` — story text. Blank line = paragraph, `# ` = heading, `***` = scene break. Short Latin-only lines render as gold centered clues.
-- `stories/<id>.jpg` — cover, resized to max 900px. Also make `stories/t/<id>.jpg` (352×500, centre-cropped to 176:250, q80): the small thumbnail the ring uses so rotation stays smooth on iPhone (falls back to the full cover if missing).
+- `stories/<id>.jpg` — cover, resized to max 900px. Also make `stories/t/<id>.jpg` (352×500, centre-cropped to 176:250, q80): the small thumbnail the ring uses so rotation stays smooth on iPhone (falls back to the full cover if missing). Library tiles use square crops `stories/sq/<id>-360.jpg` and `-720.jpg` (centre-cropped square, q82, via srcset; falls back to the full cover). **Make both for every new story.** Story card and reader keep the full cover.
 - `sw.js` — service worker, network-first. **Bump `CACHE` (`inkverse-vNN`) on every change.** Story texts, covers and fonts go to the separate `inkverse-stories` cache (kept across updates) so stories open offline; the app prefetches all visible stories after load.
 - Writer dashboard (`openDash`, owner only, button in the account card): lists every `users/*` doc; needs the Firestore rule that lets the owner email read all user docs.
 - `push/OneSignalSDKWorker.js` — OneSignal worker (scope `/Inkverse/push/`).
@@ -45,6 +45,17 @@ Every push to `main` is the release; friends get it at the same link automatical
 - **Push: OneSignal** app `71dc64cd-88e5-4f88-b6c0-6095817b4430`, Custom Code integration. Device linked to account via `OneSignal.login(email)` + tag `email`.
   iPhone needs the app added to the Home Screen; Android works in Chrome. In-app browsers get an «افتح في Chrome / Safari» card.
 - **Analytics: Umami** website `c84b775f-79b1-4920-9d93-89564b696856`; each opened story is event `قصة: <title>`.
+
+## Performance rules (Phase 1, Dec 2026)
+- Hidden overlays (`#welcome`, `#moved`, toast, reader pop-ups, tabbar behind reader/card) get `visibility:hidden` when off, so their backdrop blur stops running. Keep that pattern for any new blurred overlay.
+- Don't put a second backdrop-filter on things that sit on the card's glass (`.modal .btn`, `.modal .iconbtn`).
+- Splash leaves when the word has bloomed (≥2.2s) AND the library is ready (`window.__libReady`): layout rendered and the first-screen tile covers decoded (bounded 4s after the catalog loads; overall cap 6s). Tiles have a quiet purple placeholder; covers still loading at render get `.lz` and fade in on load (`.ld`), covers already available show instantly (no fade on re-render).
+- **Owner-only preview of the new startup (`window.__NS`, `html.ns`)**: set in `<head>` from the stored session email (or `?ns=1`). For the owner the word «plũme» is written in letter by letter (`spWrite`, ~0.7s) and the splash stays 1.5s (owner's request) then fades; the library is already built underneath (no image wait), and the grid updates by key (cards and their <img> survive re-renders). Everyone else still gets the old path (≥2.2s + first-screen covers decoded) until the owner approves.
+- Don't add class names to `#grid` that already exist in the app CSS (e.g. `.intro` is `display:none!important`); the tile intro class is `tilesin`.
+- The owner tile intro runs only at the reveal moment (`__pvIntro(true)` from the splash), never on later re-renders.
+- OneSignal SDK is injected ~3s after load (`window.__loadOS`); tapping enable-notifications loads it at once. Use `OneSignalDeferred` for anything that needs it.
+- Reader scroll handler is passive + one rAF per frame.
+- Checkpoint before Phase 1: git tag `pre-phase1`.
 
 ## Checks before pushing
 - `node -e` parse every inline `<script>` (no build step catches syntax errors).
