@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<meta name="color-scheme" content="dark">
+<style>html,body{background:#07040c}</style>
 <script>(function(h){if(h==="hassanalkaf-a11y.github.io"||h==="plume-stories.github.io"){location.replace("https://plumestories.pages.dev"+location.pathname.replace(/^\/Inkverse/,"")+location.search+location.hash)}})(location.hostname)</script>
 
 <meta charset="UTF-8">
@@ -33,11 +35,24 @@
 <meta name="application-name" content="plũme">
 <meta name="theme-color" content="#07040c">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<!-- Home Screen launch screen in the splash colours instead of black/white (iOS reads these when the app is added) -->
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/launch-1080x2340.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/launch-640x1136.png">
 <meta name="apple-mobile-web-app-title" content="plũme">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mepu%CC%83&display=swap" rel="stylesheet">
+<link id="fcss1" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap"></noscript>
+<link id="fcss2" rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mepu%CC%83&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mepu%CC%83&display=swap"></noscript>
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Reem+Kufi:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
@@ -431,12 +446,12 @@ html.ns #splash.go .sp-tag{animation:spTag .6s cubic-bezier(.3,.7,.2,1) .78s for
    the type is perfectly sharp. The tagline follows once the word has settled. Runs once (the splash is removed after it). */
 /* (Dec 25, owner: «خليها تطلع من تحت») the letters rise up from below an invisible line: the word box clips everything under
    it, each letter slides up from fully below it into place (a soft ease-out, a 60ms ripple), sharp the whole way, no blur. */
-html.own #splash .sp-word{clip-path:inset(-50% -15% -14% -15%)}
-html.own #splash .sp-word>span{opacity:1!important;clip-path:none!important;filter:none!important;transform:translate3d(0,120%,0)}
-html.own #splash.go .sp-word>span{animation:spRise 1.15s cubic-bezier(.2,.85,.25,1) both!important;animation-delay:calc(.12s + var(--i)*.06s)!important}
+html.ns #splash .sp-word{clip-path:inset(-50% -15% -14% -15%)}
+html.ns #splash .sp-word>span{opacity:1!important;clip-path:none!important;filter:none!important;transform:translate3d(0,120%,0)}
+html.ns #splash.go .sp-word>span{animation:spRise 1.15s cubic-bezier(.2,.85,.25,1) both!important;animation-delay:calc(.12s + var(--i)*.06s)!important}
 @keyframes spRise{from{transform:translate3d(0,120%,0)}to{transform:translate3d(0,0,0)}}
-html.own #splash.go .sp-tag{animation-delay:1s}
-@media (prefers-reduced-motion:reduce){ html.own #splash .sp-word>span,html.own #splash.go .sp-word>span{transform:none!important;animation:none!important} }
+html.ns #splash.go .sp-tag{animation-delay:1s}
+@media (prefers-reduced-motion:reduce){ html.ns #splash .sp-word>span,html.ns #splash.go .sp-word>span{transform:none!important;animation:none!important} }
 
 /* header name follows the scroll (sticky), soft fade behind it instead of a bar */
 body>header{position:sticky!important;top:0;z-index:6;background:linear-gradient(to bottom,#07040c 0%,rgba(7,4,12,.92) 55%,rgba(7,4,12,0) 100%)!important}
@@ -1418,8 +1433,11 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
       setTimeout(tryHide,2200); };
   }
   sp.addEventListener("click",hide);
-  const fontsIn=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load('64px "Italiana"','pl\u0169me'),document.fonts.load('500 12px "Cormorant Garamond"','TALES BY HAND')]) : Promise.resolve();
-  Promise.race([fontsIn.catch(()=>{}), new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(start));
+  // the font stylesheets load without blocking the first paint, so first wait for them to arrive (then the faces exist to load)
+  const cssIn=Promise.all(["fcss1","fcss2"].map(id=>new Promise(r=>{ const l=document.getElementById(id); if(!l) return r(); let bad=false; l.addEventListener("error",()=>{bad=true;},{once:true});
+    (function chk(){ if(bad||(l.rel==="stylesheet"&&l.sheet)) return r(); setTimeout(chk,25); })(); })));
+  const fontsIn=cssIn.then(()=>document.fonts&&document.fonts.load ? Promise.all([document.fonts.load('64px "Italiana"','pl\u0169me'),document.fonts.load('500 12px "Cormorant Garamond"','TALES BY HAND')]) : null);
+  Promise.race([fontsIn.catch(()=>{}), new Promise(r=>setTimeout(r,1400))]).then(()=>requestAnimationFrame(start));
 })();
 
 render();
