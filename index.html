@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(h){if(h==="hassanalkaf-a11y.github.io"||h==="plume-stories.github.io"){location.replace("https://plumestories.pages.dev"+location.pathname.replace(/^\/Inkverse/,"")+(location.search?location.search+"&":"?")+"from=old"+location.hash)}})(location.hostname)</script>
+<script>(function(h){if(h==="hassanalkaf-a11y.github.io"||h==="plume-stories.github.io"){location.replace("https://plumestories.pages.dev"+location.pathname.replace(/^\/Inkverse/,"")+location.search+location.hash)}})(location.hostname)</script>
 
 <meta charset="UTF-8">
-<script>try{ const s=JSON.parse(localStorage.getItem("inkverse:session")||"null"); window.__NS = !!(s&&String(s.email||"").toLowerCase()==="alkafabuali@gmail.com") || /[?&]ns=1/.test(location.search); if(window.__NS) document.documentElement.classList.add("ns"); }catch(e){ window.__NS=false; } window.T=(en,ar)=>window.__NS?ar:en; /* owner preview: Arabic interface labels */ /* motion tier: phone (<700px, unchanged), tablet (touch, >=700px: iPad), desktop (mouse) */ try{ const T=()=>{ const ph=innerWidth<700, tab=!ph && ((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>1); document.documentElement.classList.toggle("tab",tab); window.__tier=ph?"phone":tab?"tablet":"desktop"; }; T(); addEventListener("resize",T); }catch(e){ window.__tier=innerWidth<700?"phone":"desktop"; }</script>
+<script>try{ const s=JSON.parse(localStorage.getItem("inkverse:session")||"null"); window.__NS = true; /* Dec 25: the owner published every preview to everyone (was: owner email or ?ns=1) */ if(window.__NS) document.documentElement.classList.add("ns"); try{ window.__OWN=!!(s&&String(s.email||"").toLowerCase()==="alkafabuali@gmail.com")||/[?&]ns=1/.test(location.search); if(window.__OWN) document.documentElement.classList.add("own"); }catch(e){} }catch(e){ window.__NS=false; } window.T=(en,ar)=>window.__NS?ar:en; /* owner preview: Arabic interface labels */ /* motion tier: phone (<700px, unchanged), tablet (touch, >=700px: iPad), desktop (mouse) */ try{ const T=()=>{ const ph=innerWidth<700, tab=!ph && ((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>1); document.documentElement.classList.toggle("tab",tab); window.__tier=ph?"phone":tab?"tablet":"desktop"; }; T(); addEventListener("resize",T); }catch(e){ window.__tier=innerWidth<700?"phone":"desktop"; }</script>
+<script>/* WebP copies of each cover for the library tiles: stories/w/<id>-<width>.webp (same pixels/quality as the JPEG, smaller). Add an entry whenever a story gets a new cover (CLAUDE.md "Adding a story"). */window.COVER_W={"al-laylah-dhatuha":[480,720,800],"daeni-ashrah":[480,506],"laqta-nadira":[480,720,900],"lujub-alablaq":[480,600],"maataf-mulattakh":[480,720,900],"qitat-jareeda":[480,720,900],"rahn-addayn":[480],"tawqeet-sayyi":[480,675]};</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plũme | قصص قصيرة بالعربي</title>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="c84b775f-79b1-4920-9d93-89564b696856"></script>
@@ -22,7 +23,9 @@
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://plumestories.pages.dev/og.png">
-<link rel="icon" type="image/png" href="icon-192.png?v=2">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -59,13 +62,6 @@
 #acct .lnk{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:2px;text-decoration:underline}
 #acct .err{min-height:1.2em;font-size:13px;color:#e7a27a}
 #acct .out{margin-top:12px;background:none;border:1px solid var(--line2);color:var(--muted);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
-#a2hs{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:40;background:rgba(10,10,10,.96);border:1px solid var(--goldline);border-radius:16px;padding:16px 16px 14px;box-shadow:0 18px 50px rgba(0,0,0,.7);transform:translateY(140%);transition:transform var(--dur-panel) var(--ease-standard);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-#a2hs.on{transform:none}
-#a2hs h5{margin:0 0 6px;font-family:var(--display);font-size:19px;color:var(--gold2);font-weight:700}
-#a2hs p{margin:0;font-size:14px;line-height:1.9;color:var(--ink)}
-#a2hs .sh{display:inline-flex;vertical-align:-4px;color:var(--gold)}
-#a2hs .x{position:absolute;top:8px;left:10px;background:none;border:0;color:var(--muted);font-size:22px;padding:4px 8px;cursor:pointer}
-#a2hs .go{margin-top:10px;background:var(--gold);color:#000;border:0;border-radius:10px;padding:9px 18px;font:inherit;font-weight:600;cursor:pointer}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{background:#000}
 body{margin:0;color:var(--ink);font:15px/1.65 var(--ui);min-height:100vh}
@@ -267,11 +263,9 @@ main.wrap{padding-bottom:120px}
 .tabbar button.on{color:#ece0fb;background:rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .reader.on~.tabbar,.scrim.on~.tabbar{opacity:0;pointer-events:none}
 .searchrow input{border-radius:999px;background:rgba(255,255,255,.08);border:.5px solid rgba(255,255,255,.16)!important;padding:12px 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-#a2hs{background:rgba(22,17,30,.62);-webkit-backdrop-filter:blur(34px) saturate(170%);backdrop-filter:blur(34px) saturate(170%);border:.5px solid rgba(255,255,255,.16)!important;border-radius:32px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.6);bottom:calc(96px + env(safe-area-inset-bottom))}
-#a2hs .go{border-radius:999px!important;background:linear-gradient(180deg,#b48ce6,#8f5fcc)!important;box-shadow:inset 0 1px 0 rgba(240,232,255,.7)}
 #acct{bottom:calc(96px + env(safe-area-inset-bottom))}
-#a2hs:not(.on),#acct:not(.on){display:none}
-#a2hs.on,#acct.on{visibility:visible;transition:transform var(--dur-panel) var(--ease-standard),visibility 0s}
+#acct:not(.on){display:none}
+#acct.on{visibility:visible;transition:transform var(--dur-panel) var(--ease-standard),visibility 0s}
 .toast{bottom:calc(100px + env(safe-area-inset-bottom))}
 .toast{opacity:0;pointer-events:none;transition:transform var(--dur-quick),opacity var(--dur-quick)}.toast.on{opacity:1}
 #feat .feat{display:flex;gap:18px;align-items:center;padding:16px;margin:0 0 30px;border-radius:30px;background:rgba(255,255,255,.05);border:.5px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px rgba(0,0,0,.45);cursor:pointer}
@@ -280,7 +274,7 @@ main.wrap{padding-bottom:120px}
 #feat .cover .badge,#feat .cover .ca{display:none}
 
 /* floating liquid-glass buttons (dark glass, lit rim) */
-.btn.primary,#acct .go2,#a2hs .go{color:#fff!important;border:1px solid transparent!important;background-image:linear-gradient(rgba(18,14,24,.55),rgba(18,14,24,.55)),linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.05) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.45))!important;background-color:transparent!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 26px rgba(0,0,0,.55)!important;text-shadow:none}
+.btn.primary,#acct .go2{color:#fff!important;border:1px solid transparent!important;background-image:linear-gradient(rgba(18,14,24,.55),rgba(18,14,24,.55)),linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.05) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.45))!important;background-color:transparent!important;background-origin:border-box!important;background-clip:padding-box,border-box!important;-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 26px rgba(0,0,0,.55)!important;text-shadow:none}
 .btn.primary:hover{background-image:linear-gradient(rgba(30,24,40,.6),rgba(30,24,40,.6)),linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 40%,rgba(255,255,255,.08) 60%,rgba(255,255,255,.55))!important}
 #feat .btn.primary{padding:6px 13px!important;font-size:12.5px!important;gap:5px}
 #feat .btn.primary svg{width:13px;height:13px}
@@ -323,19 +317,12 @@ html.ns #rClose{width:50px;height:50px}
 .reader.light .rhide{color:#221a30}
 .draftb{position:absolute;top:-7px;left:-6px;z-index:2;font:600 11px/1 var(--ui);color:#fff;padding:5px 9px 6px;border-radius:999px;border:1px dashed rgba(255,255,255,.55);background:rgba(18,14,24,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);pointer-events:none}
 .card.isdraft .cover{opacity:.72;outline:1px dashed rgba(230,207,154,.55);outline-offset:3px}
-#welcome{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
-#welcome.on{opacity:1;pointer-events:auto}
-#welcome .wcard{width:100%;max-width:440px;text-align:center;padding:26px 22px 20px;border-radius:34px;background:rgba(22,17,30,.66);-webkit-backdrop-filter:blur(36px) saturate(170%);backdrop-filter:blur(36px) saturate(170%);border:.5px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.7);transform:translateY(40px);transition:transform .45s var(--ease-standard)}
-#welcome.on .wcard{transform:none}
-#welcome h3{margin:10px 0 6px;font-family:var(--display);font-size:24px;color:#f3ead7}
-#moved{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
-#moved.on{opacity:1;pointer-events:auto}
-#moved .wcard{width:100%;max-width:440px;text-align:center;padding:26px 22px 20px;border-radius:34px;background:rgba(22,17,30,.66);-webkit-backdrop-filter:blur(36px) saturate(170%);backdrop-filter:blur(36px) saturate(170%);border:.5px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.7);transform:translateY(40px);transition:transform .45s var(--ease-standard)}
-#moved.on .wcard{transform:none}
-#moved h3{margin:10px 0 6px;font-family:var(--display);font-size:24px;color:#f3ead7}
-#moved p{margin:0 0 18px;font-size:14px;line-height:1.9;color:#cfc6b2}
-#moved ol{margin:0 0 18px;padding-left:20px;text-align:left;font-size:14px;line-height:1.9;color:#cfc6b2}
-#welcome p{margin:0 0 18px;font-size:14px;line-height:1.9;color:#cfc6b2}
+#welcome,#inst{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(18px + env(safe-area-inset-bottom));background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity var(--dur-base)}
+#welcome.on,#inst.on{opacity:1;pointer-events:auto}
+#welcome .wcard,#inst .wcard{width:100%;max-width:440px;text-align:center;padding:26px 22px 20px;border-radius:34px;background:rgba(22,17,30,.66);-webkit-backdrop-filter:blur(36px) saturate(170%);backdrop-filter:blur(36px) saturate(170%);border:.5px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 80px rgba(0,0,0,.7);transform:translateY(40px);transition:transform .45s var(--ease-standard)}
+#welcome.on .wcard,#inst.on .wcard{transform:none}
+#welcome h3,#inst h3{margin:10px 0 6px;font-family:var(--display);font-size:24px;color:#f3ead7}
+#welcome p,#inst p{margin:0 0 18px;font-size:14px;line-height:1.9;color:#cfc6b2}
 .wbtn{display:block;width:100%;height:50px;margin-top:10px;border-radius:999px;font:inherit;font-size:15px;color:#ece0fb;cursor:pointer;background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.16)}
 .wbtn.wmain{color:#fff;border:1px solid transparent;background-image:linear-gradient(rgba(18,14,24,.55),rgba(18,14,24,.55)),linear-gradient(135deg,rgba(255,255,255,.65),rgba(255,255,255,.05) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.45));background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 10px 26px rgba(0,0,0,.55)}
 </style>
@@ -396,8 +383,8 @@ body>header{background:transparent;border-bottom:0!important;-webkit-backdrop-fi
 .top{justify-content:center;position:relative}
 .top .brand{margin:0 auto!important}
 .top .brand img{display:none}
-#acct[dir=ltr] .x,#a2hs[dir=ltr] .x{left:auto;right:10px}
-#acct[dir=ltr],#a2hs[dir=ltr]{text-align:left}
+#acct[dir=ltr] .x{left:auto;right:10px}
+#acct[dir=ltr]{text-align:left}
 .bans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:0;padding-bottom:110px}
 .bans .ban{aspect-ratio:1/1;border-radius:16px}
 .bans .ban .bimg{object-fit:cover;object-position:center;inset:0}
@@ -439,6 +426,16 @@ html.ns #splash.go .sp-tag{animation:spTag .6s cubic-bezier(.3,.7,.2,1) .78s for
 @media (min-width:700px){ html.ns #splash .sp-tag{margin-top:28px;margin-bottom:-42px;font-size:14px} }
 @media (prefers-reduced-motion:reduce){ html.ns #splash .sp-tag{opacity:1;transform:none;animation:none} }
 @keyframes spBloom{to{opacity:1;transform:none;filter:none}}
+/* Splash name emergence (owner preview, html.own, Dec 25): the whole word rises out of silence instead of being written
+   letter by letter: opacity 0→1, 10px up, scale .965→1 on one long, soft ease-out. No blur, no flash; ends at transform:none so
+   the type is perfectly sharp. The tagline follows once the word has settled. Runs once (the splash is removed after it). */
+html.own #splash .sp-word{opacity:0;transform:translate3d(0,10px,0) scale(.965)}
+html.own #splash .sp-word>span{opacity:1!important;clip-path:none!important;transform:none!important;filter:none!important}
+html.own #splash.go .sp-word>span{animation:none!important}
+html.own #splash.go .sp-word{animation:spEmerge 1.3s cubic-bezier(.16,1,.3,1) .12s both!important}
+@keyframes spEmerge{0%{opacity:0;transform:translate3d(0,10px,0) scale(.965)}45%{opacity:1}100%{opacity:1;transform:none}}
+html.own #splash.go .sp-tag{animation-delay:1s}
+@media (prefers-reduced-motion:reduce){ html.own #splash .sp-word,html.own #splash.go .sp-word{opacity:1;transform:none;animation:none!important} }
 
 /* header name follows the scroll (sticky), soft fade behind it instead of a bar */
 body>header{position:sticky!important;top:0;z-index:6;background:linear-gradient(to bottom,#07040c 0%,rgba(7,4,12,.92) 55%,rgba(7,4,12,0) 100%)!important}
@@ -526,8 +523,8 @@ html.ns body:not(.ringon) .scrim.on.dragged.closing .modal{animation:sheetDown v
 .bans .ban .bimg.lz{opacity:0;transition:opacity .45s ease}
 .bans .ban .bimg.lz.ld{opacity:1}
 /* ---- perf: invisible overlays stop running their blur (visibility follows the fade) ---- */
-#welcome:not(.on),#moved:not(.on){visibility:hidden;transition:opacity var(--dur-base),visibility 0s linear var(--dur-base)}
-#welcome.on,#moved.on{visibility:visible}
+#welcome:not(.on),#inst:not(.on){visibility:hidden;transition:opacity var(--dur-base),visibility 0s linear var(--dur-base)}
+#welcome.on,#inst.on{visibility:visible}
 .toast:not(.on){visibility:hidden;transition:transform var(--dur-quick),opacity var(--dur-quick),visibility 0s linear var(--dur-quick)}
 .rfpop:not(.on){visibility:hidden;transition:opacity var(--dur-quick),transform .3s var(--ease-standard),visibility 0s linear .3s}
 .reader.dockoff .rdrow{visibility:hidden;transition:transform var(--dur-base) var(--ease-standard),opacity .3s,visibility 0s linear var(--dur-base)}
@@ -638,10 +635,10 @@ html.ns{--g-fill:rgba(28,19,44,.58);--g-blur:blur(32px) saturate(170%);--g-hi:in
   --g-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(155,107,214,.12);
   --g-rim:linear-gradient(135deg,rgba(255,255,255,.55),rgba(232,222,255,.08) 38%,rgba(232,222,255,.05) 62%,rgba(255,255,255,.3))}
 /* floating glass surfaces: account card, app card, welcome / notice cards, toast */
-html.ns #acct,html.ns #a2hs,html.ns .wcard,html.ns .toast{background:var(--g-fill)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+html.ns #acct,html.ns .wcard,html.ns .toast{background:var(--g-fill)!important;-webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
   border:1px solid rgba(255,255,255,.12)!important;box-shadow:var(--g-hi),var(--g-shadow)!important}
 html.ns .wcard{position:relative}
-html.ns #acct::after,html.ns #a2hs::after,html.ns .wcard::after,html.ns .toast::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:var(--g-rim);
+html.ns #acct::after,html.ns .wcard::after,html.ns .toast::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:var(--g-rim);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 html.ns .toast{color:#f1ecf8}
 /* navigation glass keeps its purple identity, gains the same lit rim + highlight */
@@ -654,16 +651,15 @@ html.ns #acct input::placeholder{color:rgba(214,206,232,.5)}
 html.ns #acct input:focus{border-color:rgba(201,168,240,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 3px rgba(155,107,214,.22)}
 html.ns #acct .seg button{border:1px solid rgba(214,206,232,.18);background:rgba(255,255,255,.05);color:rgba(233,228,242,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 html.ns #acct .seg button.on{border-color:rgba(201,168,240,.55);background:rgba(155,107,214,.22);color:#f4effb;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 14px rgba(155,107,214,.2)}
-html.ns #acct .go2,html.ns #a2hs .go,html.ns .wbtn.wmain{color:#fff!important;border:1px solid transparent!important;background-origin:border-box!important;background-clip:padding-box,padding-box,border-box!important;-webkit-backdrop-filter:none;backdrop-filter:none;
+html.ns #acct .go2,html.ns .wbtn.wmain{color:#fff!important;border:1px solid transparent!important;background-origin:border-box!important;background-clip:padding-box,padding-box,border-box!important;-webkit-backdrop-filter:none;backdrop-filter:none;
   background-image:linear-gradient(180deg,rgba(160,112,232,.55),rgba(112,70,196,.42)),linear-gradient(rgba(22,16,32,.86),rgba(22,16,32,.86)),linear-gradient(135deg,rgba(255,255,255,.75),rgba(225,210,255,.18) 38%,rgba(225,210,255,.10) 62%,rgba(255,255,255,.5))!important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 10px 26px -12px rgba(150,100,235,.7),0 0 20px rgba(155,107,214,.2)!important}
-html.ns #a2hs .go[data-later]{background-image:none!important;border-color:transparent!important;box-shadow:none!important;color:rgba(214,206,232,.7)!important}
 html.ns .wbtn:not(.wmain),html.ns #acct .out{border:1px solid transparent;background-origin:border-box;background-clip:padding-box,padding-box,border-box;color:#ece6f6;
   background-image:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)),linear-gradient(rgba(22,16,32,.82),rgba(22,16,32,.82)),linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.07) 40%,rgba(255,255,255,.05) 60%,rgba(255,255,255,.32));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
 html.ns #acct .out{border-radius:999px;padding:10px 16px;width:100%}
 html.ns #acct .lnk{color:rgba(214,206,232,.65)}
-html.ns #acct h5,html.ns #a2hs h5{color:#efe6fb}
+html.ns #acct h5{color:#efe6fb}
 /* empty state */
 html.ns .empty{color:rgba(214,206,232,.62)}
 html.ns .empty svg{color:#c9a8f0;filter:drop-shadow(0 0 10px rgba(155,107,214,.45))}
@@ -707,7 +703,8 @@ html.ns .bans .ban.bx .bimg{inset:0 auto 0 auto;width:calc(66.667% - 5px);height
 html.ns .bans .ban.bm-ra .bimg{right:0;border-radius:0 inherit inherit 0}
 html.ns .bans .ban.bm-rb .bimg{left:0;border-radius:inherit 0 0 inherit}
 /* the name panel continues the picture: a blurred, dimmed copy of the cover fills the row and the sharp cover melts into it */
-html.ns .bans .ban.bx .bblur{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;filter:blur(16px) brightness(.5) saturate(1.25);pointer-events:none}
+html.ns .bans .ban.bx .bblur{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover;pointer-events:none} /* stories/b/: already blurred, dimmed and saturated (was a live blur(16px) filter, costly while scrolling) */
+html.ns .bans .ban.bx .bblur.bbf{filter:blur(16px) brightness(.5) saturate(1.25)} /* fallback if the small file is missing */
 html.ns .bans .ban.bx .bimg{width:74%}
 html.ns .bans .ban.bm-ra .bimg{border-radius:0;-webkit-mask-image:linear-gradient(to left,#000 70%,transparent);mask-image:linear-gradient(to left,#000 70%,transparent)}
 html.ns .bans .ban.bm-rb .bimg{border-radius:0;-webkit-mask-image:linear-gradient(to right,#000 70%,transparent);mask-image:linear-gradient(to right,#000 70%,transparent)}
@@ -789,6 +786,34 @@ html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{object-position:50% 52%}
   html.ns .bans .ban.bx[data-id="tawqeet-sayyi"]{background:#000}
   html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{inset:auto;left:0;right:0;top:-80%;width:100%;height:250%;object-fit:contain;object-position:50% 50%;border-radius:0}
 }
+
+/* «Install Plũme» (Dec 25): a quiet glass pill at the end of the header row (left in RTL); the wordmark stays centred.
+   Opens the one installation sheet (#inst). Hidden when already installed (standalone). */
+.top .instb{position:absolute;left:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;direction:ltr;
+  border-radius:999px;border:1px solid transparent;cursor:pointer;color:#e4daf6;font:600 13.5px/1 var(--latin);letter-spacing:.03em;white-space:nowrap;
+  background-image:linear-gradient(rgba(28,19,44,.62),rgba(28,19,44,.62)),linear-gradient(150deg,rgba(236,226,255,.55),rgba(190,160,245,.14) 45%,rgba(155,107,214,.12) 70%,rgba(214,196,255,.35));
+  background-origin:border-box;background-clip:padding-box,border-box;box-shadow:inset 0 1px 0 rgba(240,232,255,.12),0 6px 16px -10px rgba(0,0,0,.9),0 0 14px -4px rgba(155,107,214,.3);
+  transition:transform var(--dur-press) var(--ease-standard),box-shadow var(--dur-quick) var(--ease-standard),color var(--dur-quick) var(--ease-standard);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.top .instb[hidden]{display:none}
+.top .instb svg{color:#c9a8f0;flex:none}
+.top .instb:active{transform:translateY(-50%) scale(.95)}
+.top .instb:focus-visible{outline:2px solid rgba(201,168,240,.7);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){ .top .instb:hover{color:#fff;box-shadow:inset 0 1px 0 rgba(240,232,255,.18),0 8px 20px -10px rgba(0,0,0,.9),0 0 20px -2px rgba(155,107,214,.45)} }
+@media (max-width:699px){ .top .instb{height:30px;padding:0 10px 0 8px;font-size:12.5px;gap:5px;letter-spacing:.02em} .top .instb svg{width:13px;height:13px} }
+@media (max-width:380px){ .top .instb{height:28px;padding:0 8px 0 7px;font-size:11.5px;gap:4px;letter-spacing:0} }
+#inst ol{margin:4px 0 16px;padding:0;list-style:none;text-align:right;counter-reset:st}
+#inst li{position:relative;padding:8px 40px 8px 0;font-size:14.5px;line-height:1.8;color:#ddd3ee;counter-increment:st}
+#inst li::before{content:counter(st);position:absolute;right:0;top:9px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 var(--ui);color:#efe6fb;background:rgba(155,107,214,.22);box-shadow:inset 0 0 0 1px rgba(214,196,255,.3)}
+#inst li b{color:#f3ecfd;font-weight:600}
+#inst .ish{display:inline-flex;vertical-align:-3px;color:#c9a8f0;margin:0 2px}
+#inst .inote{margin:-6px 0 14px;font-size:12.5px;color:rgba(214,206,232,.7);line-height:1.8}
+
+/* Account sheet motion (Dec 25): same rise/settle as the story card (sheetUp: --dur-sheet, --ease-emphasized; out: --dur-sheet-out,
+   --ease-emphasized-out). Transform only. .closing keeps it visible while it slides away, then display:none again. */
+#acct.on{animation:acctIn var(--dur-sheet) var(--ease-emphasized) both;transition:visibility 0s}
+#acct.closing{display:block;visibility:visible;animation:acctOut var(--dur-sheet-out) var(--ease-emphasized-out) both;pointer-events:none;transition:none}
+@keyframes acctIn{from{transform:translate3d(0,calc(100% + 140px),0)}to{transform:translate3d(0,0,0)}}
+@keyframes acctOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(100% + 140px),0)}}
 /* hover (mouse only): gentle lift, cover breathes, glow warms */
 @media (hover:hover) and (pointer:fine){
   html.ns .bans .ban.bx{transition:transform var(--dur-base) var(--ease-emphasized),box-shadow var(--dur-base) var(--ease-standard)}
@@ -797,7 +822,7 @@ html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{object-position:50% 52%}
   html.ns .bans .ban.bx:hover .bimg{transform:scale(1.035)}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Plũme", "url": "https://plumestories.pages.dev/", "inLanguage": "ar", "description": "Plũme — مكتبة قصص قصيرة بالعربي: غموض، تشويق، وخيال علمي. اقرأ مجانًا من جوالك.", "hasPart": [{"@type": "ShortStory", "name": "رهْن الدّيْن", "url": "https://plumestories.pages.dev/?story=rahn-addayn", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/rahn-addayn.jpg"}, {"@type": "ShortStory", "name": "وهْج..", "url": "https://plumestories.pages.dev/?story=laqta-nadira", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/laqta-nadira.jpg"}, {"@type": "ShortStory", "name": "حظٌّ عاثر", "url": "https://plumestories.pages.dev/?story=tawqeet-sayyi", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/tawqeet-sayyi.jpg"}, {"@type": "ShortStory", "name": "قطعة جريدة", "url": "https://plumestories.pages.dev/?story=qitat-jareeda", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/qitat-jareeda.jpg"}, {"@type": "ShortStory", "name": "معطف ملطخ", "url": "https://plumestories.pages.dev/?story=maataf-mulattakh", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/maataf-mulattakh.jpg"}, {"@type": "ShortStory", "name": "الليله ذاتَها…", "url": "https://plumestories.pages.dev/?story=al-laylah-dhatuha", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/al-laylah-dhatuha.jpg"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Plũme", "alternateName": ["Plume", "بلوم"], "url": "https://plumestories.pages.dev/", "inLanguage": "ar", "description": "Plũme — مكتبة قصص قصيرة بالعربي: غموض، تشويق، وخيال علمي. اقرأ مجانًا من جوالك.", "hasPart": [{"@type": "ShortStory", "name": "رهْن الدّيْن", "url": "https://plumestories.pages.dev/?story=rahn-addayn", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/rahn-addayn.jpg"}, {"@type": "ShortStory", "name": "وهْج..", "url": "https://plumestories.pages.dev/?story=laqta-nadira", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/laqta-nadira.jpg"}, {"@type": "ShortStory", "name": "حظٌّ عاثر", "url": "https://plumestories.pages.dev/?story=tawqeet-sayyi", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/tawqeet-sayyi.jpg"}, {"@type": "ShortStory", "name": "قطعة جريدة", "url": "https://plumestories.pages.dev/?story=qitat-jareeda", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/qitat-jareeda.jpg"}, {"@type": "ShortStory", "name": "معطف ملطخ", "url": "https://plumestories.pages.dev/?story=maataf-mulattakh", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/maataf-mulattakh.jpg"}, {"@type": "ShortStory", "name": "الليله ذاتَها…", "url": "https://plumestories.pages.dev/?story=al-laylah-dhatuha", "inLanguage": "ar", "image": "https://plumestories.pages.dev/stories/al-laylah-dhatuha.jpg"}]}</script>
 </head>
 <body>
 <noscript><h1>Plũme — قصص قصيرة بالعربي</h1><ul><li><a href="?story=rahn-addayn">رهْن الدّيْن</a></li><li><a href="?story=laqta-nadira">وهْج..</a></li><li><a href="?story=tawqeet-sayyi">حظٌّ عاثر</a></li><li><a href="?story=qitat-jareeda">قطعة جريدة</a></li><li><a href="?story=maataf-mulattakh">معطف ملطخ</a></li><li><a href="?story=al-laylah-dhatuha">الليله ذاتَها…</a></li></ul></noscript>
@@ -811,7 +836,8 @@ html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{object-position:50% 52%}
   <div class="wrap">
     <div class="top">
       <div class="brand"><img src="icon-192.png?v=2" alt=""><b>Plũme</b></div>
-      <div style="display:flex;gap:2px"><button class="iconbtn" id="acctBtn" aria-label="حسابي" style="color:var(--gold)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></button><button class="iconbtn" id="bellBtn" aria-label="تفعيل الإشعارات" style="display:none;position:relative;color:var(--gold)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><i style="position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--gold2)"></i></button><button class="iconbtn" id="searchBtn" aria-label="بحث"></button></div>
+      <button class="instb" id="instBtn" type="button" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Install Plũme</span></button>
+      <div style="display:flex;gap:2px"><button class="iconbtn" id="acctBtn" aria-label="حسابي" style="color:var(--gold)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg></button><button class="iconbtn" id="searchBtn" aria-label="بحث"></button></div>
     </div>
     <div class="searchrow" id="searchRow"><input id="q" placeholder="ابحث في القصص…" autocomplete="off"></div>
     <div class="tabs" id="tabs"></div>
@@ -973,8 +999,9 @@ function render(){
   const fb = !view.q && all.find(b=>b.new && !b.draft && !b.only);
   const banHTML=(b,h,big,bx)=>{ const st0=state[b.id]||{}; const img=b.cover||""; const bxSq=!bx;
     const tag=b.draft?`<span class="draftb">مسودة</span>`:b.only&&isOwner()?`<span class="draftb">خاصة</span>`:(!big&&b.new&&!st0.opened?`<span class="newb">جديد</span>`:"");
-    const bb=bx&&img?`<img class="bblur" src="stories/t/${encodeURIComponent(b.id)}.jpg" onerror="this.onerror=null;this.src='${encodeURI(img)}'" alt="" aria-hidden="true" decoding="async">`:"";
-    return `<div class="ban card${b.draft?" isdraft":""}${big?" big":""}${b.fill?" fill":""}${bx?` bx bm-${bx.m}`:""}" data-id="${esc(b.id)}"${h?` style="height:${h}px"`:""}>${bb}${img?`<img class="bimg${b.coverInvert?" inv":""}" ${!big&&b.cover&&bxSq?`srcset="stories/sq/${esc(b.id)}-360.jpg 360w, stories/sq/${esc(b.id)}-720.jpg 720w" sizes="(min-width:700px) 46vw, 47vw" onerror="this.onerror=null;this.removeAttribute('srcset')" `:""}src="${encodeURI(img)}" alt="" onload="this.classList.add('ld')">`:""}<div class="bshade"></div>${tag}${st0.shelf==="done"?`<span class="bdone">${I.check}</span>`:""}${st0.fav?`<span class="bfav">♥</span>`:""}${big?`<div class="bnew">NEW</div>`:""}<div class="btx"><div class="bt" dir="auto">${esc(b.title)}</div>${window.__NS&&!big&&b.genre?`<div class="bg">${esc(gname(b.genre))}</div>`:""}</div></div>`; };
+    const lz=bx&&bx.i>1?' loading="lazy"':"";
+    const bb=bx&&img?`<img class="bblur" src="stories/b/${encodeURIComponent(b.id)}.jpg" onerror="this.onerror=null;this.src='${encodeURI(img)}';this.classList.add('bbf')" alt="" aria-hidden="true" loading="lazy" decoding="async">`:"";
+    return `<div class="ban card${b.draft?" isdraft":""}${big?" big":""}${b.fill?" fill":""}${bx?` bx bm-${bx.m}`:""}" data-id="${esc(b.id)}"${h?` style="height:${h}px"`:""}>${bb}${img?`<img class="bimg${b.coverInvert?" inv":""}" ${!big&&b.cover&&bxSq?`srcset="stories/sq/${esc(b.id)}-360.jpg 360w, stories/sq/${esc(b.id)}-720.jpg 720w" sizes="(min-width:700px) 46vw, 47vw" onerror="this.onerror=null;this.removeAttribute('srcset')" `:""}${bx&&window.COVER_W[b.id]?`srcset="${window.COVER_W[b.id].map(w=>`stories/w/${esc(b.id)}-${w}.webp ${w}w`).join(", ")}" sizes="(max-width:699px) calc((100vw - 32px) * .74), (max-width:1099px) 64vw, 760px" onerror="this.onerror=null;this.removeAttribute('srcset')" `:""}${lz}decoding="async" src="${encodeURI(img)}" alt="" onload="this.classList.add('ld')">`:""}<div class="bshade"></div>${tag}${st0.shelf==="done"?`<span class="bdone">${I.check}</span>`:""}${st0.fav?`<span class="bfav">♥</span>`:""}${big?`<div class="bnew">NEW</div>`:""}<div class="btx"><div class="bt" dir="auto">${esc(b.title)}</div>${window.__NS&&!big&&b.genre?`<div class="bg">${esc(gname(b.genre))}</div>`:""}</div></div>`; };
   const setH=(el,h)=>{ if(el.__h!==h){ el.innerHTML=h; el.__h=h; } };
   setH($("feat"), fb ? banHTML(fb,230,true) : "");
   try{ const rl0 = (window.RING_ON && LOADED && !view.q) ? filtered().filter(b=>b.cover) : [], rl = [...rl0.filter(b=>b.new&&!b.draft), ...rl0.filter(b=>!(b.new&&!b.draft))];
@@ -1001,7 +1028,7 @@ function render(){
 
 // Owner preview: "Mosaic 5" library. Each story is one row: the cover fills the big 2/3 block and its name sits in the
 // narrow 1/3 panel beside it. Sides alternate row by row as the reader scrolls (ra: cover right / rb: cover left).
-function bentoSlots(n){ return Array.from({length:n},(_,i)=>({m: i%2?"rb":"ra"})); }
+function bentoSlots(n){ return Array.from({length:n},(_,i)=>({m: i%2?"rb":"ra", i})); }
 const TWICON=`<svg class="twico" width="30" height="24" viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6V2.5h12V6"/><rect x="2" y="6" width="26" height="7" rx="2"/><path d="M1 8.5h1M28 8.5h1"/><path d="M4 13l-1.5 8.5h25L26 13"/><circle cx="9" cy="17" r=".9" fill="currentColor"/><circle cx="13" cy="17" r=".9" fill="currentColor"/><circle cx="17" cy="17" r=".9" fill="currentColor"/><circle cx="21" cy="17" r=".9" fill="currentColor"/><path d="M11 19.6h8"/></svg>`;
 function openBook(id){
   const b = books().find(x=>x.id===id); if(!b) return;
@@ -1367,7 +1394,7 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
   const idle=window.requestIdleCallback||(f=>setTimeout(f,2500)); window.addEventListener("load",()=>idle(()=>load().catch(()=>{}),{timeout:4000})); })();
 // ---- splash screen ----
 (()=>{ const sp=$("splash"); if(!sp) return;
-  let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add("out"); setTimeout(()=>sp.remove(),1000); try{ window.__pvIntro&&window.__pvIntro(true); }catch(e){} setTimeout(()=>{ try{ if(!(window.showMoved&&window.showMoved())) window.showWelcome&&window.showWelcome(); }catch(e){} },450); };
+  let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add("out"); setTimeout(()=>sp.remove(),1000); try{ window.__pvIntro&&window.__pvIntro(true); }catch(e){} setTimeout(()=>{ try{ window.showWelcome&&window.showWelcome(); }catch(e){} },450); };
   // the splash covers only the time the library structure needs; it fades out (CSS .9s) the moment cards exist.
   // __libReady is set right after the first render with data; the 6s cap is a safety net for a failed catalog fetch.
   let start;
@@ -1415,105 +1442,35 @@ if("serviceWorker" in navigator){
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{}); });
 }
 </script>
+<div id="inst" role="dialog" aria-label="Install Plũme"><div class="wcard" dir="rtl"><img src="icon-192.png?v=2" alt="" width="58" height="58" style="border-radius:14px;box-shadow:0 0 0 1px rgba(155,107,214,.4),0 0 22px rgba(155,107,214,.3)"><h3>ثبّت Plũme</h3><div id="instBody"></div><button class="wbtn" id="instClose" type="button">تمام</button></div></div>
 <script>
-// OneSignal SDK loads after the app is up (idle, ~3s after load) instead of competing with first paint.
-// Everything that needs it goes through OneSignalDeferred, which waits for it; a tap on "enable notifications" loads it at once.
-(()=>{ let done=false; window.__loadOS=()=>{ if(done) return; done=true; const s=document.createElement("script"); s.src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; s.defer=true; document.head.appendChild(s); };
-  const later=()=>setTimeout(()=>{ (window.requestIdleCallback||(f=>f()))(()=>window.__loadOS(),{timeout:2000}); },3000);
-  if(document.readyState==="complete") later(); else window.addEventListener("load",later); })();
-</script>
-<script>
-  window.OneSignalDeferred = window.OneSignalDeferred || [];
-  OneSignalDeferred.push(async function(OneSignal){
-    await OneSignal.init({
-      appId: "71dc64cd-88e5-4f88-b6c0-6095817b4430",
-      serviceWorkerPath: (location.pathname.startsWith("/Inkverse/")?"Inkverse/":"")+"push/OneSignalSDKWorker.js",
-      serviceWorkerParam: { scope: (location.pathname.startsWith("/Inkverse/")?"/Inkverse":"")+"/push/" },
-      notifyButton: { enable: false },
-      promptOptions: { slidedown: { prompts: [{
-        type: "push", autoPrompt: false,
-        text: { actionMessage: "Get notified when a new story is out?", acceptButton: "Yes", cancelButton: "Later" },
-        delay: { pageViews: 1, timeDelay: 8 }
-      }]}}
-    });
-  });
-</script>
-<div id="a2hs" role="dialog" aria-label="Add the app" dir="ltr"><button class="x" aria-label="Close">×</button><h5>Get the app ✦</h5><p id="a2hsMsg"></p></div>
-<script>
+// «Install Plũme»: the only install prompt. Never opens by itself; the header button opens one device-specific sheet.
 (function(){
-  const KEY="inkverse:a2hs", box=document.getElementById("a2hs"), msg=document.getElementById("a2hsMsg"), bell=document.getElementById("bellBtn");
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
-  const share='<span class="sh"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
-  let last=0; try{ last=+localStorage.getItem(KEY)||0; }catch(e){}
-  const fresh = Date.now()-last > 3*864e5;
-  const hide=()=>{ box.classList.remove("on"); try{ localStorage.setItem(KEY,String(Date.now())); }catch(e){} };
-  box.querySelector(".x").onclick=hide;
-  const iosMsg=()=>{
-    const inApp=/Instagram|FBAN|FBAV|Snapchat|Line\//.test(ua) || !/Safari/.test(ua);
-    msg.innerHTML = (inApp ? T("Open this link in <b>Safari</b> first. Then ","افتح الرابط في <b>سفاري</b> أول، بعدها ") : "")
-      + T("Tap ","اضغط ")+share+T(" → <b>Add to Home Screen</b>.<br>Open it from the icon to get new stories."," ← <b>إضافة إلى الشاشة الرئيسية</b>.<br>افتحه من الأيقونة عشان توصلك القصص الجديدة.")
-      + "<br><span style=\"color:var(--muted);font-size:12.5px\">"+T("In WhatsApp? Tap the compass or <b>Open in Safari</b>.","في واتساب؟ اضغط البوصلة أو <b>افتح في سفاري</b>.")+"</span>";
+  const btn=document.getElementById("instBtn"), sh=document.getElementById("inst"), body=document.getElementById("instBody");
+  const standalone=()=>{ try{ return matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){ return false; } };
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1), android=/Android/.test(ua);
+  const macSafari=!ios&&/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua);
+  const inApp=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|WhatsApp|musical_ly|TikTok|; wv\)/.test(ua) || (ios&&!/Safari/.test(ua));
+  const SHARE='<span class="ish"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span>';
+  const steps=a=>"<ol>"+a.map(x=>"<li>"+x+"</li>").join("")+"</ol>";
+  let evt=null;
+  const close=()=>sh.classList.remove("on");
+  addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); evt=window.__installEvt=e; });
+  addEventListener("appinstalled",()=>{ btn.hidden=true; close(); });
+  const fill=()=>{
+    if(evt){ body.innerHTML='<p>ثبّته على جهازك وافتحه مثل أي تطبيق، بشاشة كاملة وبدون شريط المتصفح.</p><button class="wbtn wmain" id="instGo" type="button">ثبّت الآن</button>';
+      document.getElementById("instGo").onclick=async()=>{ const e=evt; evt=null; try{ e.prompt(); const r=await e.userChoice; if(r&&r.outcome==="accepted") btn.hidden=true; }catch(_){} close(); }; return; }
+    if(inApp){ body.innerHTML='<p>التثبيت ما يشتغل من داخل التطبيقات (واتساب، إنستقرام…).</p>'+steps([ios?"افتح الرابط في <b>سفاري</b> من قائمة <b>⋯</b> أو أيقونة البوصلة.":"افتح الرابط في <b>كروم</b> من قائمة <b>⋮</b>.","بعدها اضغط <b>Install Plũme</b> مرة ثانية."]); return; }
+    if(ios){ body.innerHTML=steps(["اضغط زر المشاركة "+SHARE+" تحت (أو فوق في الآيباد).","اختر <b>إضافة إلى الشاشة الرئيسية</b>.","اضغط <b>إضافة</b>، وافتح Plũme من أيقونته."]); return; }
+    if(android){ body.innerHTML=steps(["اضغط قائمة المتصفح <b>⋮</b> فوق.","اختر <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.","افتح Plũme من أيقونته."]); return; }
+    if(macSafari){ body.innerHTML=steps(["من قائمة <b>ملف</b> فوق، اختر <b>إضافة إلى Dock</b>.","اضغط <b>إضافة</b>، وافتح Plũme من الـ Dock."]); return; }
+    body.innerHTML=steps(["اضغط أيقونة التثبيت في آخر شريط العنوان، أو افتح قائمة المتصفح.","اختر <b>تثبيت Plũme</b>."])+'<p class="inote">في فايرفوكس على الكمبيوتر التثبيت غير متوفر؛ جرّب كروم أو إيدج أو سفاري.</p>';
   };
-  if(ios && !standalone){
-    window.offerNotif=()=>{ iosMsg(); box.querySelector("h5").textContent=T("Never miss a story ✦","لا تفوتك قصة ✦"); box.classList.add("on"); };
-    iosMsg();
-    if(fresh) setTimeout(function tryShow(){ const wl=document.getElementById("welcome"); if(wl&&wl.classList.contains("on")) return setTimeout(tryShow,3000); box.classList.add("on"); },5500);
-    bell.style.display="grid";
-    bell.onclick=()=>{ iosMsg(); box.classList.add("on"); };
-    return;
-  }
-  const android=/Android/.test(ua), webview=android && (/; wv\)/.test(ua) || /WhatsApp|Instagram|FBAN|FBAV|FB_IAB|Snapchat|musical_ly|TikTok/.test(ua));
-  if(webview){
-    const intent="intent://"+location.host+location.pathname+"#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url="+encodeURIComponent(location.href)+";end";
-    msg.innerHTML=T("This won't work inside other apps. Open it in <b>Chrome</b>.","ما يشتغل داخل التطبيقات الثانية، افتحه في <b>كروم</b>.")+"<br><a class=\"go\" style=\"display:inline-block;text-decoration:none\" href=\""+intent+"\">"+T("Open in Chrome","افتح في كروم")+"</a>";
-    window.offerNotif=()=>box.classList.add("on");
-    setTimeout(()=>box.classList.add("on"),4500);
-    bell.style.display="grid";
-    bell.onclick=()=>box.classList.add("on");
-    return;
-  }
-  if(!standalone){
-    addEventListener("beforeinstallprompt",e=>{
-      e.preventDefault();
-      msg.innerHTML=T("Install it to use it like an app and get new stories.","ثبّته عشان تستخدمه كتطبيق وتوصلك القصص الجديدة.")+"<br><button class=\"go\">"+T("Install","ثبّت")+"</button>";
-      box.querySelector(".go").onclick=()=>{ hide(); e.prompt(); };
-      if(fresh) setTimeout(function tryShow(){ const wl=document.getElementById("welcome"); if(wl&&wl.classList.contains("on")) return setTimeout(tryShow,3000); box.classList.add("on"); },5500);
-    });
-  }
-  // ---- notifications: native permission (needs a tap on iPhone), then OneSignal registers the device ----
-  if(!("Notification" in window) || !("serviceWorker" in navigator)) return;
-  const withOS=fn=>{ window.OneSignalDeferred=window.OneSignalDeferred||[]; OneSignalDeferred.push(fn); };
-  const register=()=>{ withOS(async OS=>{ try{ await OS.User.PushSubscription.optIn(); }catch(e){} }); try{ window.__loadOS&&window.__loadOS(); }catch(e){} };
-  const NK="inkverse:notif-later";
-  const refresh=()=>{ bell.style.display = Notification.permission==="granted" ? "none" : "grid"; };
-  const card=(html)=>{ box.querySelector("h5").textContent=T("Never miss a story ✦","لا تفوتك قصة ✦"); msg.innerHTML=html; box.classList.add("on"); };
-  const deniedCard=()=>card(ios
-    ? T("Notifications are off.<br>Go to <b>Settings → Notifications → plũme</b> and turn on <b>Allow Notifications</b>.","الإشعارات مقفلة.<br>روح <b>الإعدادات ← الإشعارات ← plũme</b> وفعّل <b>السماح بالإشعارات</b>.")
-    : T("Notifications are off.<br>Tap 🔒 next to the link → <b>Permissions → Notifications</b> and turn them on.","الإشعارات مقفلة.<br>اضغط 🔒 جنب الرابط ← <b>الأذونات ← الإشعارات</b> وفعّلها."));
-  const ask=()=>{
-    box.classList.remove("on");
-    if(Notification.permission==="denied") return deniedCard();
-    let pr; try{ pr=Notification.requestPermission(); }catch(e){}
-    Promise.resolve(pr).then(p=>{
-      p = p || Notification.permission;
-      refresh();
-      if(p==="granted"){ register(); try{ toast(T("Done ✦ You'll get new stories","تم ✦ بيوصلك إشعار مع كل قصة جديدة")); }catch(e){} }
-      else if(p==="denied") deniedCard();
-    });
-  };
-  const offer=()=>{
-    card("تبي يوصلك إشعار أول ما تنزل قصة جديدة؟<br><button class=\"go\" data-yes>فعّل الإشعارات</button> <button class=\"go\" data-later style=\"background:none;color:var(--muted)\">لاحقًا</button>");
-    box.querySelector("[data-yes]").onclick=ask;
-    const later=()=>{ box.classList.remove("on"); try{ localStorage.setItem(NK,String(Date.now())); }catch(e){} };
-    box.querySelector("[data-later]").onclick=later; box.querySelector(".x").onclick=later;
-  };
-  refresh();
-  window.offerNotif=()=>{ if(Notification.permission==="default") offer(); else if(Notification.permission==="denied") deniedCard(); };
-  bell.onclick=()=> Notification.permission==="denied" ? deniedCard() : offer();
-  if(Notification.permission==="granted"){ register(); return; }
-  let lat=0; try{ lat=+localStorage.getItem(NK)||0; }catch(e){}
-  if(Notification.permission==="default" && Date.now()-lat > 864e5) setTimeout(()=>{ if(Notification.permission==="default") offer(); }, standalone ? 3500 : 9000);
+  if(!standalone()) btn.hidden=false; // published to everyone (Dec 25)
+  btn.onclick=()=>{ fill(); sh.classList.add("on"); };
+  document.getElementById("instClose").onclick=close;
+  sh.addEventListener("click",e=>{ if(e.target===sh) close(); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape"&&sh.classList.contains("on")) close(); });
 })();
 </script>
 <div id="acct" role="dialog" aria-label="Account" dir="ltr"><button class="x" aria-label="Close">×</button><div id="acctBody"></div></div>
@@ -1522,6 +1479,10 @@ if("serviceWorker" in navigator){
   const KEY="AIzaSyCkmQnueNTqvNCHi0joxX8UxUO_kTtC9ms", PROJ="inkverse-9fdc5";
   const ID="https://identitytoolkit.googleapis.com/v1/accounts:", FS="https://firestore.googleapis.com/v1/projects/"+PROJ+"/databases/(default)/documents/users/";
   const box=document.getElementById("acct"), body=document.getElementById("acctBody"), btn=document.getElementById("acctBtn");
+  // the account sheet rises and settles like the story card (it used to pop: display:none → shown killed its slide transition)
+  let acT=0; const openA=()=>{ clearTimeout(acT); box.classList.remove("closing"); box.classList.add("on"); };
+  const closeA=()=>{ if(!box.classList.contains("on")) return; box.classList.remove("on"); box.classList.add("closing"); clearTimeout(acT); acT=setTimeout(()=>box.classList.remove("closing"),700); };
+  box.addEventListener("animationend",e=>{ if(e.target===box&&/^acctOut/.test(e.animationName)){ clearTimeout(acT); box.classList.remove("closing"); } });
   let sess=null, ready=false, timer=null, mode="in", syncInfo="";
   const mark=(ok,msg)=>{ const d=new Date(); syncInfo = ok ? T("✓ Synced ","✓ تمت المزامنة ")+d.toLocaleTimeString("en",{hour:"2-digit",minute:"2-digit"}) : "⚠︎ "+msg; const el=document.getElementById("syncInfo"); if(el) el.textContent=syncInfo; };
   try{ sess=JSON.parse(localStorage.getItem("inkverse:session")||"null"); }catch(e){}
@@ -1583,9 +1544,7 @@ if("serviceWorker" in navigator){
   addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"&&timer){ clearTimeout(timer); timer=null; push(); } else if(document.visibilityState==="visible") refresh(); });
   addEventListener("focus",refresh);
   setInterval(()=>{ if(document.visibilityState==="visible") refresh(); }, 30000);
-  function linkPush(){ const em=sess&&sess.email; window.OneSignalDeferred=window.OneSignalDeferred||[];
-    OneSignalDeferred.push(async OS=>{ try{ if(em){ if(OS.User.externalId!==em) await OS.login(em); OS.User.addTag("email",em); } else if(OS.User.externalId) await OS.logout(); }catch(e){} }); }
-  function setUser(){ linkPush(); window.__user = sess ? {uid:sess.uid, email:sess.email} : null; paint(); try{ render(); }catch(e){}
+  function setUser(){ window.__user = sess ? {uid:sess.uid, email:sess.email} : null; paint(); try{ render(); }catch(e){}
     try{ const m=document.getElementById("modal"); if(m&&m.dataset.id&&document.getElementById("scrim").classList.contains("on")&&!document.getElementById("scrim").classList.contains("closing")) openBook(m.dataset.id); }catch(e){} }
   const ICON_OUT='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg>';
   const ICON_IN='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4z"/></svg>';
@@ -1604,8 +1563,8 @@ if("serviceWorker" in navigator){
     if(sess){
       btn.innerHTML=ICON_IN;
       body.innerHTML=`<h5>${T("Hi ","هلا ")}${esc2((sess.email||"").split("@")[0])} ✦</h5><p>${T("Your reading, ratings and notes are saved to your account.","قراءتك وتقييماتك وملاحظاتك محفوظة في حسابك.")}</p><p style="color:var(--muted);font-size:12.5px;margin-top:6px">${esc2(sess.email)}</p><p id="syncInfo" style="color:var(--muted);font-size:12px">${esc2(syncInfo||"…")}</p>${(sess.email||"").toLowerCase()==="alkafabuali@gmail.com"?`<button class="out" data-dash style="margin-bottom:8px;border-color:rgba(155,107,214,.5);color:#e6d8fa">لوحة الكاتب ✦</button>`:""}<button class="out" data-out>${T("Sign out","تسجيل الخروج")}</button>`;
-      { const db=body.querySelector("[data-dash]"); if(db) db.onclick=()=>{ box.classList.remove("on"); openDash(); }; }
-      body.querySelector("[data-out]").onclick=async()=>{ clearTimeout(timer); await push(); sess=null; ready=false; keep(); setUser(); box.classList.remove("on"); try{ toast("تم تسجيل الخروج"); }catch(e){} };
+      { const db=body.querySelector("[data-dash]"); if(db) db.onclick=()=>{ closeA(); openDash(); }; }
+      body.querySelector("[data-out]").onclick=async()=>{ clearTimeout(timer); await push(); sess=null; ready=false; keep(); setUser(); closeA(); try{ toast("تم تسجيل الخروج"); }catch(e){} };
       return;
     }
     btn.innerHTML=ICON_OUT;
@@ -1624,10 +1583,9 @@ if("serviceWorker" in navigator){
       try{
         const j=await api(mode==="up"?"signUp":"signInWithPassword",{email:em,password:pw,returnSecureToken:true});
         sess={uid:j.localId,email:j.email||em,idToken:j.idToken,refreshToken:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000};
-        keep(); ready=false; setUser(); box.classList.remove("on");
+        keep(); ready=false; setUser(); closeA();
         try{ toast(mode==="up"?"تم إنشاء حسابك ✦":"أهلًا بعودتك ✦"); }catch(e){}
         pull();
-        setTimeout(()=>{ try{ if(!("Notification" in window) || Notification.permission!=="granted") window.offerNotif && window.offerNotif(); }catch(e){} }, 1600);
       }catch(e){ err.textContent=arErr(e); go.disabled=false; }
     };
     const rs=body.querySelector("[data-reset]");
@@ -1684,9 +1642,9 @@ if("serviceWorker" in navigator){
     }
   }
   window.openDash=openDash;
-  window.openAcct=(msg)=>{ paint(); if(msg&&!sess){ const pp=body.querySelector("p"); if(pp) pp.textContent=msg; } box.classList.add("on"); };
-  btn.onclick=()=>{ paint(); box.classList.add("on"); };
-  box.querySelector(".x").onclick=()=>box.classList.remove("on");
+  window.openAcct=(msg)=>{ paint(); if(msg&&!sess){ const pp=body.querySelector("p"); if(pp) pp.textContent=msg; } openA(); };
+  btn.onclick=()=>{ paint(); openA(); };
+  box.querySelector(".x").onclick=()=>closeA();
   setUser();
   if(sess) pull();
 })();
@@ -1731,26 +1689,6 @@ if(window.__NS){ try{
   addEventListener("scroll",()=>{ if(tk) return; tk=true; requestAnimationFrame(()=>{ tk=false; const v=scrollY>28; if(v!==hc){ hc=v; H.classList.toggle("hc",v); } }); },{passive:true});
 }catch(e){} }}
 </script>
-<div id="moved" role="dialog" aria-label="New logo">
-  <div class="wcard" dir="ltr">
-    <img src="icon-192.png?v=2" alt="" width="58" height="58" style="border-radius:14px;box-shadow:0 0 0 1px rgba(155,107,214,.4),0 0 22px rgba(155,107,214,.3)">
-    <h3>New logo ✦</h3>
-    <p>Delete the old logo and add the new one.</p>
-    <button class="wbtn wmain" id="movedOk">Got it</button>
-  </div>
-</div>
-<script>
-(function(){
-  const m=document.getElementById("moved"), K="inkverse:movedSeen3";
-  let from=false; try{ const u=new URL(location.href); if(u.searchParams.get("from")==="old"){ from=true; u.searchParams.delete("from"); history.replaceState(null,"",u.pathname+(u.search||"")+u.hash); } }catch(e){}
-  let seen=false; try{ seen=!!localStorage.getItem(K); }catch(e){}
-  // everyone sees it once, except people already using the new installed app (they have the new icon)
-  let standalone=false; try{ standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true; }catch(e){}
-  window.__showMoved = !seen && (from || !standalone);
-  document.getElementById("movedOk").onclick=()=>{ m.classList.remove("on"); try{ localStorage.setItem(K,"1"); }catch(e){} setTimeout(()=>{ try{ window.showWelcome&&window.showWelcome(); }catch(e){} },350); };
-  window.showMoved=()=>{ if(!window.__showMoved) return false; window.__showMoved=false; m.classList.add("on"); return true; };
-})();
-</script>
 <div id="welcome" role="dialog" aria-label="أهلًا بك">
   <div class="wcard" dir="ltr">
     <img src="icon-192.png?v=2" alt="" width="58" height="58" style="border-radius:14px;box-shadow:0 0 0 1px rgba(155,107,214,.4),0 0 22px rgba(155,107,214,.3)">
@@ -1772,11 +1710,10 @@ if(window.__NS){ try{
 </script>
 <script>/* owner preview: Arabic labels + RTL on the instruction cards */
 if(window.__NS){ try{ const q=(s)=>document.querySelector(s), set=(s,t)=>{ const e=q(s); if(e) e.textContent=t; };
-  ["acct","a2hs"].forEach(id=>{ const e=document.getElementById(id); if(e) e.dir="rtl"; }); document.querySelectorAll(".wcard").forEach(e=>e.dir="rtl");
+  ["acct"].forEach(id=>{ const e=document.getElementById(id); if(e) e.dir="rtl"; }); document.querySelectorAll(".wcard").forEach(e=>e.dir="rtl");
   set("#welcome h3","أهلًا فيك في plũme"); const wp=q("#welcome .wcard p"); if(wp) wp.innerHTML="سجّل دخولك عشان تنحفظ قراءتك وتقيّم القصص وتكتب ملاحظاتك.<br>أو اقرأ كضيف.";
   set("#wAcct","تسجيل الدخول / حساب جديد"); set("#wGuest","أكمل كضيف");
-  set("#moved h3","شعار جديد ✦"); set("#moved .wcard p","احذف الشعار القديم وأضف الجديد."); set("#movedOk","تمام");
-  set("#a2hs h5","حمّل التطبيق ✦"); const ax=q("#a2hs .x"), cx=q("#acct .x"); if(ax) ax.setAttribute("aria-label","إغلاق"); if(cx) cx.setAttribute("aria-label","إغلاق");
+  const cx=q("#acct .x"); if(cx) cx.setAttribute("aria-label","إغلاق");
 }catch(e){} }
 </script>
 </body>
