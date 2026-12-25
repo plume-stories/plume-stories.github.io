@@ -431,6 +431,13 @@ html.ns #splash .sp-word>span{opacity:0;clip-path:inset(-20% 100% -20% 0);transf
 html.ns #splash.go .sp-word>span{animation:spWrite .5s cubic-bezier(.3,.7,.2,1) forwards!important;animation-delay:calc(.08s + var(--i)*.15s)!important}
 @keyframes spWrite{0%{opacity:0;clip-path:inset(-20% 100% -20% 0);transform:translateY(6px);filter:blur(3px)}35%{opacity:1}100%{opacity:1;clip-path:inset(-20% 0 -20% 0);transform:none;filter:none}}
 #splash.go .sp-word{animation:none!important}
+/* tagline under the wordmark (owner preview): small Cormorant caps, wide tracking, muted lavender; fades up once the word is written */
+#splash .sp-tag{display:none}
+html.ns #splash .sp-tag{display:block;margin-top:22px;margin-bottom:-34px;/* keeps the word exactly where it was */ padding-left:.46em;font:500 12px/1 var(--latin);letter-spacing:.46em;color:rgba(206,190,236,.5);direction:ltr;text-align:center;opacity:0;transform:translateY(4px)}
+html.ns #splash.go .sp-tag{animation:spTag .6s cubic-bezier(.3,.7,.2,1) .78s forwards}
+@keyframes spTag{to{opacity:1;transform:none}}
+@media (min-width:700px){ html.ns #splash .sp-tag{margin-top:28px;margin-bottom:-42px;font-size:14px} }
+@media (prefers-reduced-motion:reduce){ html.ns #splash .sp-tag{opacity:1;transform:none;animation:none} }
 @keyframes spBloom{to{opacity:1;transform:none;filter:none}}
 
 /* header name follows the scroll (sticky), soft fade behind it instead of a bar */
@@ -448,11 +455,10 @@ body:not(.ringon) .scrim.on .modal{animation:sheetUp var(--dur-sheet) var(--ease
    card, the library itself is blurred (static, rendered once and cached). The card keeps its own glass untouched.
    Opening: blur is on from the first frame while the dim fades in. Closing: blur stays while the card slides away and the
    dim fades, then the library sharpens in .2s once the card is gone (cheap: nothing else is moving by then). */
-@media (max-width:699px){ /* phones only: on wide screens the card's own glass dominates and this measured no clear win */
-html.ns body:not(.ringon) .scrim{-webkit-backdrop-filter:none;backdrop-filter:none}
-html.ns main.wrap,html.ns body>header{transition:filter .2s ease-out}
-html.ns body:not(.ringon):has(#scrim.on) main.wrap,html.ns body:not(.ringon):has(#scrim.on)>header{filter:blur(8px);transition:none}
-}
+/* Dec 25 (tap delay fix): A2 is OFF. Blurring main.wrap itself forced the whole library to be re-rasterised in the very
+   frame of the tap; with the Mosaic tiles (blurred cover copies + masks) that doubled tap → card time (≈80ms → ≈40ms at 4× CPU
+   without it) and also dropped more frames while opening/closing. The card uses the scrim's own 8px backdrop blur again
+   (same look, done by the compositor on already-rastered layers). */
 /* Group B (owner preview): card -> reader. Background deepens from transparent, chrome + text fade in,
    the cover is handed over by a transform-only clone (.rbfly). Reader layout and typography are untouched. */
 html.ns .reader.prep{opacity:0}
@@ -476,12 +482,10 @@ html.ns .reader.leave{pointer-events:none}
 html.ns.tab body:has(#reader.enter,#reader.leave) .modal{-webkit-backdrop-filter:none;backdrop-filter:none} /* iPad gets the same B/C path as phones */
 /* iPad / desktop B-C: the card backdrop's live blur (re-computed every frame under the dissolving reader) is swapped for a
    static blur of the library itself while the reader is open or a cover is in flight; it looks the same (8px) and the swap
-   back happens only after everything has settled. Phones keep A2 (already static). */
-@media (min-width:700px){
+   back happens only after everything has settled. Since A2 is off, phones use this too. */
 html.ns body:not(.ringon):is(:has(#reader.on),:has(.rbfly)) .scrim{-webkit-backdrop-filter:none;backdrop-filter:none}
 html.ns body:not(.ringon):is(:has(#reader.on),:has(.rbfly)) main.wrap,html.ns body:not(.ringon):is(:has(#reader.on),:has(.rbfly))>header{filter:blur(8px)}
 html.ns body:is(:has(#reader.enter),:has(#reader.leave),:has(.rbfly)) .modal{-webkit-backdrop-filter:none;backdrop-filter:none}
-}
 html.ns .reader.leave .rstage,html.ns .reader.leave .rbar,html.ns .reader.leave .rprog,html.ns .reader.leave .rdock,html.ns .reader.leave .rfade{animation:rbFadeOut .2s var(--ease-exit) both}
 @keyframes rbFade{from{opacity:0}}
 @keyframes rbFadeOut{to{opacity:0}}
@@ -730,12 +734,60 @@ html.ns .bans .ban.bx .bg{margin-top:8px;padding-top:8px;border-top:.5px solid r
   html.ns .bans .ban.bx .btx{padding:0 24px}
 }
 @media (min-width:1100px){ html.ns .bans .ban.bx{height:calc(100cqi*.3)} html.ns .bans .ban.bx .bt{font-size:34px} }
-/* phones: each row is full-bleed, edge to edge of the screen (no side margins, corners or rim) */
-@media (max-width:699px){
+/* every screen: each row is full-bleed, edge to edge (no side margins, corners or rim), lit edges + gap between rows.
+   iPad / laptop get their own heights so the cover isn't over-cropped. html clips the few px a desktop scrollbar adds. */
+html.ns{overflow-x:clip}
+@media (min-width:700px){
+  html.ns .bans .ban.bx{height:clamp(300px,46vw,520px)}
+  html.ns .bans .ban.bx .bimg,html.ns .bans .ban.bx .bblur{border-radius:0}
+}
+@media (min-width:1100px){
+  html.ns .bans .ban.bx{height:clamp(380px,36vw,600px)}
+  html.ns .bans .ban.bx .bimg{width:66%}
+  html.ns .bans .ban.bx .btx{width:calc(34% - 6px)}
+}
+@media (min-width:0px){
   html.ns .bans{margin-inline:calc(50% - 50vw);gap:14px}
-  html.ns .bans .ban.bx{height:calc(100vw*.6);border-radius:0;border:0;
+  html.ns .bans .ban.bx{border-radius:0;border:0;
     --bxs:inset 0 1px 0 rgba(226,212,255,.42),inset 0 -1px 0 rgba(226,212,255,.22),0 14px 26px -14px rgba(0,0,0,.95),0 -1px 0 rgba(155,107,214,.25),0 1px 0 rgba(155,107,214,.25),0 0 26px rgba(155,107,214,.16);box-shadow:var(--bxs)}
-  html.ns .bans .ban.bx .btx{padding:0 14px}
+}
+@media (max-width:699px){ html.ns .bans .ban.bx{height:calc(100vw*.6)} html.ns .bans .ban.bx .btx{padding:0 14px} }
+@media (min-width:700px){ html.ns .bans{gap:20px} }
+/* iPhone frame (owner, Dec 25): iOS-style rounded cards instead of edge-to-edge strips: 16px side margin, soft 26px corners
+   (continuous "squircle" where the browser supports corner-shape), a fine lit rim (silver at the top fading to violet,
+   drawn once by a masked ::after, no blur) and a soft deep shadow. isolation keeps Safari clipping the corners. */
+@media (max-width:699px){
+  html.ns .bans{margin-inline:0;gap:16px}
+  html.ns .bans .ban.bx{height:calc((100vw - 32px)*.64);border-radius:26px;corner-shape:superellipse(1.6);isolation:isolate;
+    --bxs:0 22px 34px -20px rgba(0,0,0,.95),0 6px 14px -8px rgba(0,0,0,.6),0 0 28px -6px rgba(155,107,214,.22);box-shadow:var(--bxs)}
+  html.ns .bans .ban.bx .btx{padding:0 6px}
+  html.ns .bans .ban.bx::after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;padding:1px;z-index:3;pointer-events:none;
+    background:linear-gradient(165deg,rgba(242,234,255,.62),rgba(206,184,250,.2) 34%,rgba(155,107,214,.1) 64%,rgba(214,196,255,.3));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+}
+/* iPad / laptop (≥700px, owner, Dec 25): not full-bleed rows but a Mosaic 5 collage of rounded rectangles in different sizes:
+   3 columns, each row = one wide cover (2 cols) + one narrow cover (1 col), sides alternating; an odd last story takes the
+   whole row. Each tile is just the cover filling its frame with the title at the bottom. Phones keep the full-bleed rows. */
+@media (min-width:700px){
+  html.ns .bans{margin-inline:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  html.ns .bans .ban.bx{grid-column:span 1;height:calc((100cqi - 36px)/3*1.18);border-radius:18px;
+    --bxs:0 20px 40px -24px rgba(0,0,0,.95),0 0 0 .5px rgba(214,200,245,.28),0 0 26px rgba(155,107,214,.14);box-shadow:var(--bxs)}
+  html.ns .bans .ban.bx:nth-child(4n+1),html.ns .bans .ban.bx:nth-child(4n+4){grid-column:span 2}
+  html.ns .bans .ban.bx:last-child:nth-child(odd){grid-column:1/-1}
+  html.ns .bans .ban.bx .bblur{display:none}
+  html.ns .bans .ban.bx .bimg,html.ns .bans .ban.bm-ra .bimg,html.ns .bans .ban.bm-rb .bimg{inset:0;width:100%;height:100%;left:0;right:0;border-radius:inherit;-webkit-mask-image:none;mask-image:none;object-fit:cover;object-position:center 35%}
+  html.ns .bans .ban.bx .bshade,html.ns .bans .ban.bm-ra .bshade,html.ns .bans .ban.bm-rb .bshade{inset:0;width:auto;background:linear-gradient(to top,rgba(16,8,28,.92),rgba(16,8,28,.2) 42%,transparent 62%)}
+  html.ns .bans .ban.bx .btx,html.ns .bans .ban.bm-ra .btx,html.ns .bans .ban.bm-rb .btx{top:auto;bottom:18px;right:20px;left:20px;width:auto;display:block;text-align:right;padding:0}
+  html.ns .bans .ban.bx .bt{font-size:24px}
+  html.ns .bans .ban.bx:nth-child(4n+1) .bt,html.ns .bans .ban.bx:nth-child(4n+4) .bt,html.ns .bans .ban.bx:last-child:nth-child(odd) .bt{font-size:30px}
+  html.ns .bans .ban.bx .bg{border-top:0;padding-top:0;margin-top:4px}
+}
+@media (min-width:1100px){ html.ns .bans{gap:22px} html.ns .bans .ban.bx{height:calc((100cqi - 44px)/3*1.02)} }
+/* per-cover framing: «حظٌّ عاثر» — the cube sits low in a tall black cover, so centre the crop on it (y≈52%) */
+html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{object-position:50% 52%}
+@media (min-width:700px){ /* wide tiles would cut the cube: show the cover smaller on its own black, cube centred and whole */
+  html.ns .bans .ban.bx[data-id="tawqeet-sayyi"]{background:#000}
+  html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{inset:auto;left:0;right:0;top:-80%;width:100%;height:250%;object-fit:contain;object-position:50% 50%;border-radius:0}
 }
 /* hover (mouse only): gentle lift, cover breathes, glow warms */
 @media (hover:hover) and (pointer:fine){
@@ -753,6 +805,7 @@ html.ns .bans .ban.bx .bg{margin-top:8px;padding-top:8px;border-top:.5px solid r
   <div class="sp-rise"><img class="sp-icon" src="icon-512.png?v=2" alt=""></div>
   <div class="sp-line"></div>
   <div class="sp-word"><span style="--i:0">p</span><span style="--i:1">l</span><span style="--i:2">ũ</span><span style="--i:3">m</span><span style="--i:4">e</span></div>
+  <div class="sp-tag">TALES BY HAND</div>
 </div>
 <header>
   <div class="wrap">
@@ -1318,10 +1371,10 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
   // the splash covers only the time the library structure needs; it fades out (CSS .9s) the moment cards exist.
   // __libReady is set right after the first render with data; the 6s cap is a safety net for a failed catalog fetch.
   let start;
-  if(window.__NS){ // owner asked for the word to be written in and stay ~1.5s; the library is already built underneath
+  if(window.__NS){ // owner asked for the word to be written in and stay ~2.5s (was 1.5s; lengthened Dec 25 so the tagline can be read); the library is already built underneath
     let t0=0; start=()=>{ if(t0) return; t0=performance.now(); sp.classList.add("go"); };
     requestAnimationFrame(start);
-    const tryHide=()=>{ if(gone) return; const el=t0?performance.now()-t0:0; if((el>=1500&&window.__libReady)||el>6000) hide(); else requestAnimationFrame(tryHide); };
+    const tryHide=()=>{ if(gone) return; const el=t0?performance.now()-t0:0; if((el>=2500&&window.__libReady)||el>6000) hide(); else requestAnimationFrame(tryHide); };
     requestAnimationFrame(tryHide);
   } else {
     start=()=>{ sp.classList.add("go"); const t0=performance.now();
