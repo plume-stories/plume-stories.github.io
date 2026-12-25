@@ -37,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mep&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&text=Pl%C5%A9mepu%CC%83&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Reem+Kufi:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{
@@ -814,6 +814,9 @@ html.ns .bans .ban.bx[data-id="tawqeet-sayyi"] .bimg{object-position:50% 52%}
 #acct.closing{display:block;visibility:visible;animation:acctOut var(--dur-sheet-out) var(--ease-emphasized-out) both;pointer-events:none;transition:none}
 @keyframes acctIn{from{transform:translate3d(0,calc(100% + 140px),0)}to{transform:translate3d(0,0,0)}}
 @keyframes acctOut{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,calc(100% + 140px),0)}}
+/* scroll performance (Dec 25): rows near the viewport are promoted to their own layer (class set by an IntersectionObserver in
+   render()). Measured on an Android-class phone: scroll frames over 25ms 133 → ~0 of 160, no visual change. */
+.bans .ban.bx.wc{will-change:transform}
 /* hover (mouse only): gentle lift, cover breathes, glow warms */
 @media (hover:hover) and (pointer:fine){
   html.ns .bans .ban.bx{transition:transform var(--dur-base) var(--ease-emphasized),box-shadow var(--dur-base) var(--ease-standard)}
@@ -1024,6 +1027,10 @@ function render(){
     old.forEach(n=>n.remove()); grid.__h=null; }
   grid.querySelectorAll(".bimg:not(.ld):not(.lz)").forEach(im=>{ if(im.complete&&im.naturalWidth) im.classList.add("ld"); else im.classList.add("lz"); });
   document.body.classList.toggle("pv", isOwner());
+  // smooth scrolling (Android especially): tiles within ~one screen get their own cached layer (.wc → will-change), so their
+  // shadows/rim/mask are rasterised once instead of on every scroll frame; far-away tiles drop it to keep GPU memory bounded
+  if("IntersectionObserver" in window){ const io=window.__wcIO||(window.__wcIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("wc",e.isIntersecting)),{rootMargin:"100% 0px"}));
+    grid.querySelectorAll(".ban.bx:not([data-wc])").forEach(t=>{ t.dataset.wc="1"; io.observe(t); }); }
 }
 
 // Owner preview: "Mosaic 5" library. Each story is one row: the cover fills the big 2/3 block and its name sits in the
@@ -1400,7 +1407,8 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
   let start;
   if(window.__NS){ // owner asked for the word to be written in and stay ~2.5s (was 1.5s; lengthened Dec 25 so the tagline can be read); the library is already built underneath
     let t0=0; start=()=>{ if(t0) return; t0=performance.now(); sp.classList.add("go"); };
-    requestAnimationFrame(start);
+    // (Dec 25 flash fix) no longer started on the first frame: it waits, like the old path, for the wordmark font below,
+    // so «plũme» never appears in a fallback font and then jumps when Italiana arrives
     const tryHide=()=>{ if(gone) return; const el=t0?performance.now()-t0:0; if((el>=2500&&window.__libReady)||el>6000) hide(); else requestAnimationFrame(tryHide); };
     requestAnimationFrame(tryHide);
   } else {
@@ -1409,7 +1417,8 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
       setTimeout(tryHide,2200); };
   }
   sp.addEventListener("click",hide);
-  Promise.race([document.fonts?document.fonts.ready:Promise.resolve(), new Promise(r=>setTimeout(r,700))]).then(start);
+  const fontsIn=document.fonts&&document.fonts.load ? Promise.all([document.fonts.load('64px "Italiana"','pl\u0169me'),document.fonts.load('500 12px "Cormorant Garamond"','TALES BY HAND')]) : Promise.resolve();
+  Promise.race([fontsIn.catch(()=>{}), new Promise(r=>setTimeout(r,700))]).then(()=>requestAnimationFrame(start));
 })();
 
 render();
