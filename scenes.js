@@ -74,7 +74,7 @@ html.ns .reader.scenes.film{--rbg:rgb(0,0,0)}
 .im-iris,.im-dark{position:absolute;left:0;top:0;pointer-events:none}
 .im-iris{z-index:3;will-change:transform}
 .im-dark{z-index:5;width:100%;height:100%;background:#000;will-change:opacity}
-.im-rule{display:none;position:absolute;z-index:2;left:0;right:0;top:var(--stage,58%);height:28px;pointer-events:none;background:linear-gradient(to bottom,#000 18%,rgba(0,0,0,0))}      /* lines leave softly below the picture, never over it */
+.im-rule{display:none;position:absolute;z-index:2;left:0;right:0;top:var(--stage,58%);height:24px;pointer-events:none;background:linear-gradient(to bottom,#000 18%,rgba(0,0,0,0))}      /* lines leave softly below the picture, never over it */
 .reader.scenes.film .im-rule{display:block}
 
 .reader.scenes .rstage{position:absolute;inset:0;z-index:1;padding:0;overflow-x:hidden;overflow-anchor:none;overscroll-behavior:contain;outline:0}   /* the place is kept here (settle, hold), not by the browser as well */
@@ -91,7 +91,7 @@ html.ns .reader.scenes.film{--rbg:rgb(0,0,0)}
 .reader.scenes .im-scene.past{opacity:0}                       /* its lines already dissolved into the picture, so they don't come back when it goes */
 
 /* film: the words run on as on the usual page, one column under the picture */
-.reader.scenes.film .sthead{padding:calc(var(--stage,70svh) + 12px) 0 14px}
+.reader.scenes.film .sthead{padding:calc(var(--stage,70svh) + 30px) 0 10px}      /* the hamza of «أشرح» stands above its line: it stays clear of the fade */
 .reader.scenes.film .sthead h1{font-size:clamp(34px,9.8vw,60px)}
 .reader.scenes.film .im-scene,.reader.scenes.film .im-scene+.im-scene{padding-top:0;padding-bottom:0}
 .reader.scenes.film .im-scene.wide:not(.last){padding-bottom:calc(var(--H,100svh)*.13)}
@@ -323,13 +323,13 @@ const start = ({ reader, scroll, body, conf, at, ended, film }) => {
         if (a !== b) { if (b || want.k === 0 || shot.k > want.k) return travel(true); } else if (phase !== "travel" && beside(shot, want)) return travel(false); }
       dim(); };
     return {
-      // the part above the text: 30 % of the screen, the story has the other 70 (his numbers, Dec 27, 22:58); a little more on large screens and on a phone on its side
-      stage() { return Math.round(H * (H < 520 ? .42 : Math.min(W, H) >= 700 ? .36 : .30)); },
+      // the part above the text: 30 % of the screen, the story has the other 70 (his numbers, Dec 27, 22:58). A low screen (a small laptop, a phone on its side) gives it up to 240 px
+      stage() { return Math.round(W < 700 ? H * (H < 520 ? .42 : .30) : Math.max(H * .30, Math.min(240, H * .40))); },
       // places of the camera on this screen, and the scroll position from which each close-up is the one being read
       fit(o, last) {
         const clip = (v, a, b) => Math.min(b, Math.max(a, v)); hs = lens.stage();
-        // the oval lies, like the pictures: never as wide as the screen. On a phone it starts where the switch ends, so nothing stands on the picture
-        const top = H < 520 ? 4 : W < 700 ? 42 : 18, foot = hs - 2; ry = (foot - top) / 2; cy = (foot + top) / 2; rx = Math.min(W * .44, ry * 1.62); wp = rx * 2;
+        // the oval lies, like the pictures: never as wide as the screen, nor wider than the story's lines. On a phone it starts where the switch ends, so nothing stands on the picture
+        const top = H < 520 ? 4 : W < 700 ? 42 : 18, foot = hs - 2; ry = (foot - top) / 2; cy = (foot + top) / 2; rx = Math.min(W * .44, 300, ry * (W < 700 ? 1.62 : 1.8)); wp = rx * 2;
         const asp = rx / ry, air = asp / .81 * .76;
         scenes.forEach(s => { s.cams.forEach(c => { c.style.width = s.iw + "px"; c.style.height = s.ih + "px"; });
           const pose = v => { const z = wp / Math.min(1, asp * s.ih / s.iw, v.w * air) / s.iw; return [clip(W / 2 - v.x * s.iw * z, W / 2 + rx - s.iw * z, W / 2 - rx), clip(cy - (v.y == null ? .5 : v.y) * s.ih * z, cy + ry - s.ih * z, cy - ry), z]; };
@@ -393,7 +393,5 @@ const start = ({ reader, scroll, body, conf, at, ended, film }) => {
   return view;
 };
 
-// the first picture starts loading while the story card is still open
-let kept; const warm = ({ conf, at }) => { const c = conf.scenes[0], p = c && conf.pics[c.pic]; if (p) kept = photo(p, at, fit(p, innerWidth, innerHeight).iw); };
-window.plumeScenes = { start, warm, able };
+window.plumeScenes = { start, able };
 })();
