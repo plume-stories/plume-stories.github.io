@@ -1,7 +1,8 @@
 /* Plũme, an experiment (Dec 28, 2026): cinematic chapters, read in pages that move sideways. A file of its own; reader.js opens it («goPages»),
    so far for the owner on his iPhone.
      plumePages.open({host,story:{title,tag,cover,coverInvert,coverAt},text,place:[block,character],look:{theme,size,face,line,para,width},onPlace,onSize,
-                      onClose,app:true (inside #reader), quiet (no fading in), flown (the cover comes flying from the card), onBack, onAa (the options)})
+                      onClose,app:true (inside #reader), quiet (no fading in), flown (the cover comes flying from the card), onBack, onAa (the options),
+                      hint (say how a page is turned), onHint (he has turned one)})
    The text is the app's own story file, untouched: an empty line = a paragraph, "# " = a chapter, "***" = a new scene. Nothing is cut by hand:
    every page break is worked out when the story opens, from the screen, the size of the letters and the way the phone is held.
    How: the story is a row of sentences. Each paragraph is laid out once from each of its sentences on, unseen, in the real letters, which gives
@@ -115,7 +116,19 @@ const css=document.createElement("style"); css.textContent=`
 .pgu .ls button{display:block;width:100%;min-height:52px;padding:8px 16px;border-radius:18px;text-align:start;font:400 20px/1.5 "Scheherazade New","Amiri",serif}
 .pgu .ls button small{display:block;font-size:14.5px;color:var(--gs)}
 .pgu .ls button[aria-current=true]{background:var(--on)}
-.pgu .bar .aa{width:58px;font:600 21px/1 Georgia,"Times New Roman",serif;direction:ltr}.pgu .bar .aa small{font-size:15px}
+/* the reading options: two letters in the corner, nothing round them, there on every page (the owner's wish) */
+.pgs button.aa{position:absolute;z-index:4;top:calc(10px + env(safe-area-inset-top));left:6px;width:60px;height:52px;display:grid;place-items:center;direction:ltr;font:600 26px/1 "Cormorant Garamond",Georgia,serif;color:var(--soft);transition:color .25s ease,transform .16s ease;animation:pgIn .9s .45s ease-out both}
+.pgs button.aa:active{transform:scale(.9);color:var(--ac)}
+.pgs[data-sheet="1"] button.aa{color:var(--ac)}
+.pgs[data-sheet="1"] .pgf{opacity:0}
+@media (hover:hover) and (pointer:fine){.pgs button.aa:hover{color:var(--ac)}}
+@media (min-width:700px) and (min-height:560px){.pgs button.aa{top:calc(16px + env(safe-area-inset-top));left:20px;font-size:31px}}
+/* without a list of chapters and without letters in it the bar only says where I am, so it is no wider than that */
+.pgu .bar.few{left:0;right:0;margin-inline:auto;width:max-content;padding:0 26px;height:48px;border-radius:24px}
+/* the first time on a device: how a page is turned. It stands below the words, where the page number is otherwise */
+.pgs .tip{position:absolute;z-index:4;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s}
+.pgs .tip.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1),visibility 0s}
+.pgs:has(.tip.on) .pgf,.pgs:is([data-ui="1"],[data-sheet="1"]) .tip{opacity:0}
 /* the options (reader.js) stand where the bar was */
 .pgu .bar,.pgu .ls{transition:opacity .2s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility 0s}
 .pgs[data-sheet="1"] .pgu :is(.bar,.ls){opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .16s ease,transform .24s ease,visibility 0s linear .24s}
@@ -196,9 +209,9 @@ function paginate(book,ms,G){            // G: {line,gap,room, give: how far a g
 /* ---- the reader ---- */
 function open(o){
   const host=o.host||document.body, root=document.createElement("div"); root.className="pgs"+(o.app?" app":"")+(o.flown?" flown":""); root.setAttribute("role","dialog"); root.setAttribute("aria-label",o.story.title); root.dataset.ui="0"; root.dataset.card="1"; root.dataset.sheet="0";
-  root.innerHTML=`<div class="pgm" aria-hidden="true"></div><div class="pgt" tabindex="0"></div><div class="pgf"><div><b></b><i></i></div><s></s></div><div class="pge l"></div><div class="pge r"></div>
+  root.innerHTML=`<div class="pgm" aria-hidden="true"></div><div class="pgt" tabindex="0"></div><div class="pgf"><div><b></b><i></i></div><s></s></div><div class="pge l"></div><div class="pge r"></div>${o.onAa?'<button type="button" class="aa" aria-label="شكل القراءة">Aa</button>':""}
 <div class="pgu"><button type="button" class="gls bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-<div class="gls ls" hidden></div><div class="gls bar"><button type="button" class="cl" aria-label="الفصول"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 6.5h.01M20 12h.01M20 17.5h.01M4 6.5h12M4 12h12M4 17.5h12"/></svg></button><p></p>${o.onAa?'<button type="button" class="aa" aria-label="شكل القراءة"><span>A<small>a</small></span></button>':'<button type="button" class="z" data-z="-1" aria-label="أصغر" style="font-size:19px">أ</button><button type="button" class="z" data-z="1" aria-label="أكبر" style="font-size:31px">أ</button>'}</div></div>`;
+<div class="gls ls" hidden></div><div class="gls bar"><button type="button" class="cl" aria-label="الفصول"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 6.5h.01M20 12h.01M20 17.5h.01M4 6.5h12M4 12h12M4 17.5h12"/></svg></button><p></p>${o.onAa?"":'<button type="button" class="z" data-z="-1" aria-label="أصغر" style="font-size:19px">أ</button><button type="button" class="z" data-z="1" aria-label="أكبر" style="font-size:31px">أ</button>'}</div></div>`;
   const q=s=>root.querySelector(s), T=q(".pgt"), ms=q(".pgm"), foot=q(".pgf"), book=read(o.text); host.appendChild(root);
   let L={theme:"dark",size:o.size??3,face:0,line:1,para:1,width:1,...o.look}, S=[], cur=0, mine=o.place||null, W=0, H=0, total=0, dead=false, timer=0, took=0; const chapters=book.ch.filter(c=>c.title!==null);
   // the room for the words on this screen. Bigger screens get larger letters and more air, never longer lines
@@ -219,7 +232,7 @@ function open(o){
       c.pages.forEach((p,i)=>{ n++; h.push(`<section class="pgl" aria-label="صفحة ${n} من ${total}"><div class="pgi"><div class="pgw"><article class="pgx"${p.dl||p.dg?` style="--dl:${p.dl}px;--dg:${p.dg.toFixed(2)}px"`:""}>${words(p,p.first,G.book)}</article></div></div></section>`); S.push({k:"page",c:ci,i,n,p,at:p.at}); }); });
     h.push(card("end",`<h3>تمّت</h3>`,'<button type="button" class="gls" data-again>من البداية</button><button type="button" class="gls" data-close>رجوع</button>')); S.push({k:"end"});
     ruler=width(); const i=stay?where(stay):-1, n0=stay&&stay.k!=="page"?stay.el:null;
-    if(n0){ [...T.children].forEach(x=>x!==n0&&x.remove()); n0.insertAdjacentHTML("beforebegin",h.slice(i+1).reverse().join("")); n0.insertAdjacentHTML("afterend",h.slice(0,i).reverse().join("")); } else T.innerHTML=h.reverse().join(""); mid=-1; q(".pgf s").innerHTML=book.ch.map(c=>`<u style="flex-grow:${c.pages.length}"></u>`).join(""); q(".cl").hidden=chapters.length<2; took=performance.now()-t0; }
+    if(n0){ [...T.children].forEach(x=>x!==n0&&x.remove()); n0.insertAdjacentHTML("beforebegin",h.slice(i+1).reverse().join("")); n0.insertAdjacentHTML("afterend",h.slice(0,i).reverse().join("")); } else T.innerHTML=h.reverse().join(""); mid=-1; q(".pgf s").innerHTML=book.ch.map(c=>`<u style="flex-grow:${c.pages.length}"></u>`).join(""); q(".cl").hidden=chapters.length<2; q(".bar").classList.toggle("few",!!o.onAa&&chapters.length<2); took=performance.now()-t0; }
   const el=i=>T.children[S.length-1-i], jump=i=>{ T.scrollLeft=(S.length-1-i)*W; };     // the next page lies to the left
   let eye=0, mid=-1, ruler=0; const near=i=>{ if(i===mid) return; mid=i; S.forEach((_,k)=>el(k).classList.toggle("nr",Math.abs(k-i)<3)); };
   // the page a place is on
@@ -233,10 +246,12 @@ function open(o){
     clearTimeout(eye); let n=0; const look=()=>{ if(dead||run||cur!==i||!W||Math.abs(T.scrollLeft-(S.length-1-i)*W)>=2||root.classList.contains("plain")||+getComputedStyle(el(i).firstElementChild).opacity>=.9) return; if(n++) root.classList.add("plain"); else eye=setTimeout(look,60); }; eye=setTimeout(look,40);
     if(!quiet||!mine||s.k!=="page") mine=s.at||null;                                                                                        // turning the phone or changing the letters does not move the reader
     const before=book.ch.slice(0,s.c).reduce((n,x)=>n+x.pages.length,0);
-    if(o.onPlace) o.onPlace(s.k==="open"?null:s.k==="end"?[1e9,0]:mine,s.k==="end"?1:s.n?s.n/total:0,{kind:s.k,read:s.k==="end"?1:s.k==="page"?(s.n-.5)/total:s.k==="intro"?before/total:0,quiet:!!quiet}); if(was!==i) ui(false); }
+    if(o.onPlace) o.onPlace(s.k==="open"?null:s.k==="end"?[1e9,0]:mine,s.k==="end"?1:s.n?s.n/total:0,{kind:s.k,read:s.k==="end"?1:s.k==="page"?(s.n-.5)/total:s.k==="intro"?before/total:0,quiet:!!quiet}); if(was!==i){ ui(false); tell(i); } }
+  let hint=!!o.hint, tip=null, tipT=0; const quietTip=()=>{ clearTimeout(tipT); if(tip) tip.classList.remove("on"); }, learnt=()=>{ if(!hint) return; hint=false; quietTip(); if(o.onHint) o.onHint(); };
+  function tell(i){ quietTip(); if(!hint||S[i].k!=="page") return; tipT=setTimeout(()=>{ if(dead||!hint) return; if(!tip){ tip=document.createElement("div"); tip.className="gls tip"; tip.setAttribute("role","status"); tip.textContent=matchMedia("(hover:hover) and (pointer:fine)").matches?"السهم اليسار، أو اضغط يسار الصفحة":"اسحب لليمين، أو اضغط يسار الشاشة"; root.appendChild(tip); tip.getBoundingClientRect(); } tip.classList.add("on"); tipT=setTimeout(quietTip,7000); },1100); }
   // a tap, a key: the page goes, the next is there. Between a title and the words it takes its time, like a dissolve
   let run=null;
-  function turn(d){ const to=(run?run.to:cur)+d; if(to<0||to>=S.length) return false; const from=run?run.to:cur; if(run) run.skip(); ui(false);
+  function turn(d){ const to=(run?run.to:cur)+d; if(to<0||to>=S.length) return false; const from=run?run.to:cur; if(S[from].k==="page") learnt(); if(run) run.skip(); ui(false);
     const slow=S[from].k!=="page"||S[to].k!=="page", a=el(from).querySelector(".pgw"), z=el(to).querySelector(".pgw"), dx=W<700?16:22;
     near(to); if(calm()){ jump(to); arrive(to); return true; }
     const out=slow?(S[from].k==="page"?420:300):120, dark=slow&&S[to].k!=="page"?160:0, inn=slow?(S[to].k==="page"?760:1):300, sg=slow?0:d*dx;
@@ -246,7 +261,7 @@ function open(o){
     A.finished.then(()=>{ if(done) return; tm=setTimeout(()=>{ if(done) return; Z=z.animate([{opacity:0,transform:`translateX(${-sg}px)`},{opacity:1,transform:"none"}],{duration:inn,easing:"cubic-bezier(.16,.8,.3,1)",fill:"backwards"}); land(); },dark); }).catch(()=>{}); return true; }
   const next=()=>turn(1), prev=()=>turn(-1);
   // the finger: the phone moves the row by itself; here only where it came to rest
-  let rest=0; let ready=false; const settle=()=>{ clearTimeout(rest); if(dead||run||!W||!ready) return; const i=Math.min(S.length-1,Math.max(0,S.length-1-Math.round(T.scrollLeft/W))); if(i!==cur&&Math.abs(T.scrollLeft-(S.length-1-i)*W)<2) arrive(i); };      // a finger that rests half way has not arrived
+  let rest=0; let ready=false; const settle=()=>{ clearTimeout(rest); if(dead||run||!W||!ready) return; const i=Math.min(S.length-1,Math.max(0,S.length-1-Math.round(T.scrollLeft/W))); if(i!==cur&&Math.abs(T.scrollLeft-(S.length-1-i)*W)<2){ learnt(); arrive(i); } };      // a finger that rests half way has not arrived
   T.addEventListener("scroll",()=>{ if(W) near(Math.min(S.length-1,Math.max(0,S.length-1-Math.round(T.scrollLeft/W)))); clearTimeout(rest); rest=setTimeout(settle,110); },{passive:true}); T.addEventListener("scrollend",settle);
   function ui(on){ root.dataset.ui=on?"1":"0"; q(".ls").hidden=true; const z=root.querySelectorAll("[data-z]"); if(z[0]){ z[0].disabled=L.size<=0; z[1].disabled=L.size>=6; } }
   function go(i,slow){ if(i===cur) return ui(false); if(run) run.skip(); ui(false); if(calm()){ jump(i); return arrive(i); } const a=T.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}); a.finished.then(()=>{ near(i); jump(i); arrive(i); a.cancel(); T.animate([{opacity:0},{opacity:1}],{duration:420}); }).catch(()=>{}); }
@@ -264,11 +279,12 @@ function open(o){
   // the typeface came later than the pages (the first time on a device): new pages in its letters, or they would not be equal
   const width=()=>{ ms.innerHTML='<p style="display:inline-block;white-space:nowrap">كانت هذه قضيته الأولى، فكان أول الواصلين</p>'; const w=ms.firstChild.getBoundingClientRect().width; ms.textContent=""; return w; };
   const came=()=>{ if(!dead&&S.length&&Math.abs(width()-ruler)>.5) again(); }; if(document.fonts&&document.fonts.addEventListener) document.fonts.addEventListener("loadingdone",came);
+  const asks=[300,900,2000,4000,8000].map(ms=>setTimeout(came,ms));      // Safari does not say when a typeface has come: it is looked at a few times
   function resize(n){ if(n<0||n>6||n===L.size) return; L={...L,size:n}; again(); ui(true); if(o.onSize) o.onSize(n); }
   // other options: another ground is only another colour, all else means new pages with the same words
   function look(l){ const was=L; L={...L,...l}; root.dataset.theme=L.theme; if(S.length&&["size","face","line","para","width"].some(k=>was[k]!==L[k])) again(); }
   let rt=0; const ro=new ResizeObserver(()=>{ if(!S.length||root.clientWidth===W&&root.clientHeight===H) return; clearTimeout(rt); if(Math.abs(root.clientWidth-W)>2){ jump(cur); } rt=setTimeout(()=>{ if(!dead) again(); },90); });
-  function dispose(){ if(dead) return; dead=true; clearTimeout(timer); clearTimeout(rest); clearTimeout(rt); clearTimeout(eye); ro.disconnect(); removeEventListener("keydown",key); if(document.fonts&&document.fonts.removeEventListener) document.fonts.removeEventListener("loadingdone",came); }      // stops listening; the page itself stays until it is taken away
+  function dispose(){ if(dead) return; dead=true; clearTimeout(timer); clearTimeout(rest); clearTimeout(rt); clearTimeout(eye); clearTimeout(tipT); asks.forEach(clearTimeout); ro.disconnect(); removeEventListener("keydown",key); if(document.fonts&&document.fonts.removeEventListener) document.fonts.removeEventListener("loadingdone",came); }      // stops listening; the page itself stays until it is taken away
   function close(){ if(o.onBack) return o.onBack(); if(dead) return; dispose(); const end=()=>{ root.remove(); if(o.onClose) o.onClose(); }; if(calm()) return end(); root.animate([{opacity:1},{opacity:0}],{duration:260,fill:"forwards"}).finished.then(end,end); }
   root.dataset.theme=L.theme; build(); const at=o.place?find(o.place):0; jump(at); requestAnimationFrame(()=>{ if(dead) return; if(at) el(at).classList.add("seen"); cur=-1; arrive(at,true); ready=true; ro.observe(root); try{ T.focus({preventScroll:true}); }catch(e){} });
   if(!calm()&&!o.quiet) root.animate([{opacity:0},{opacity:1}],{duration:420,easing:"ease-out"});

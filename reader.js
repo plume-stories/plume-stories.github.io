@@ -13,7 +13,7 @@
    A place is a character, not a share of the page's height: s.at = [block, character, px from the top edge, the s.scroll it was saved with].
    s.scroll and s.progress go on being written as before: the library, the other devices and the old reader read them. */
 window.plumeReader=(()=>{
-const PAGES="pages.js?v=6";
+const PAGES="pages.js?v=9";
 const $=id=>document.getElementById(id), RD=$("reader"), S=$("rStage"), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const PAPER={paper:"#FAF7F0",sepia:"#ECDEC3",dark:"#120F18"}, FACE=["sch","ami","nas"], FAM={sch:"Scheherazade New",ami:"Amiri",nas:"Noto Naskh Arabic"};
 const css=document.createElement("style"); css.id="nrcss"; css.textContent=`
@@ -149,6 +149,8 @@ const css=document.createElement("style"); css.id="nrcss"; css.textContent=`
 #reader.nr .sthead h1{grid-row:2;grid-column:1;font-size:66px}#reader.nr .sthead .nab{grid-row:3;grid-column:1}
 }
 @media (min-width:1100px){#reader.nr .nsh{left:34px;margin-left:0;width:372px}}
+/* in pages on a wide screen: under the two letters that open them */
+@media (min-width:1100px) and (min-height:560px){#reader.nr[data-way=pages] #nrs{top:calc(78px + env(safe-area-inset-top));bottom:auto;left:28px}#reader.nr[data-way=pages]:not([data-sheet=aa]) #nrs{transform:translateY(-14px)}}
 @media (min-width:640px) and (max-height:500px){
 #reader.nr{--nw:210px;--nx:0px;--ns:21.5px}
 #reader.nr .sthead{padding:calc(26px + env(safe-area-inset-top)) 0 26px}#reader.nr .sthead h1{font-size:46px}
@@ -205,9 +207,13 @@ const pagesLoad=()=>window.plumePages?Promise.resolve(true):pgJs||(pgJs=new Prom
 function goPages(s){ const f=s.scroll||0; let at=null;
   if(f>0){ if(s.at&&Math.abs((s.at[3]||0)-f)<1e-4) at=[s.at[0],s.at[1]]; else try{ const a=fromOld(story,words,f); if(a&&a[2]<=200) at=[a[0],a[1]]; }catch(e){} }
   const unseen=RD.classList.contains("prep"), sc=$("scrim"), b=story, id=R.id;
-  pg=plumePages.open({host:RD,app:true,quiet:unseen,flown:unseen&&!at&&!!b.cover&&!b.coverInvert&&sc.classList.contains("on")&&$("modal").dataset.id===id,
+  try{ pg=plumePages.open({host:RD,app:true,quiet:unseen,flown:unseen&&!at&&!!b.cover&&!b.coverInvert&&sc.classList.contains("on")&&$("modal").dataset.id===id,
     story:{title:b.title,tag:b.tag,cover:b.cover,coverInvert:b.coverInvert,coverAt:b.coverAt||AT[b.id]},text:words,place:at,look:opts(cur()),
-    onPlace:(p,_,i)=>{ if(i.quiet||R.id!==id) return; if(D.sheet) hide(); placed(st(id),p,i); }, onBack:()=>$("rClose").onclick(), onAa:()=>open("aa")}); }
+    onPlace:(p,_,i)=>{ if(i.quiet||R.id!==id) return; if(D.sheet) hide(); placed(st(id),p,i); }, onBack:()=>$("rClose").onclick(), onAa:()=>open("aa"),hint:!store.get("pgHint",false),onHint:()=>store.set("pgHint",true)}); }
+  catch(e){ console.error(e); plain(s); } }
+// a browser in which the pages cannot be made: the book's page, read by scrolling. Nobody is left without the story
+function plain(s){ pg=null; paged=false; RD.querySelectorAll(".pgs").forEach(x=>x.remove()); const a=art, h=document.createElement("div"); let el=a.querySelector(".stbody"); if(!el){ el=document.createElement("div"); el.className="stbody"; a.appendChild(el); }
+  el.textContent=""; head(h,story,true); art=a; a.insertBefore(h.firstChild,el); draw(el,story,words); go(s); }
 // a page has turned: the place and how much has been read, as every other reader understands them
 function placed(s,p,i){ if(i.kind==="open") return; const B=pg?pg.book.blocks:[], len=B.reduce((n,b)=>n+(b.t||"").length,0)||1, done=i.kind==="end";
   const share=done?1:(B.reduce((n,b)=>b.i<p[0]?n+(b.t||"").length:n,0)+p[1])/len, T=len/36*43+B.length*23;        // about where that is on the old reader's page (his other devices)
@@ -221,7 +227,7 @@ function warm(){ if(sheet) return sheet; const l=document.createElement("link");
   const here=new Promise((ok,no)=>{ l.onload=ok; l.onerror=no; }); document.head.appendChild(l);
   sheet=here.then(()=>Promise.all([`21px "Scheherazade New"`,`700 40px "Scheherazade New"`,`21px "${FAM[FACE[cur().face]]}"`].map(f=>document.fonts.load(f,"قصة «»")))).then(()=>true);
   sheet.catch(()=>{ sheet=null; l.remove(); }); return sheet; }
-const font=()=>{ late=false; const file=paged?pagesLoad():Promise.resolve(true); return Promise.race([warm().catch(()=>false),wait(1600).then(()=>false)]).then(async ok=>{ late=!ok&&cur().face!==1; if(late) look(); await Promise.race([file,wait(1200)]); }); };
+const font=()=>{ late=false; const file=paged?pagesLoad():Promise.resolve(true); return Promise.race([warm().catch(()=>false),wait(1600).then(()=>false)]).then(async ok=>{ late=!ok&&cur().face!==1; if(late) look(); await Promise.race([file,wait(5000)]); }); };
 
 /* ---- a place in the text ---- */
 let body=null, end=null, last=null, hold=null, dirty=false, quiet=0, from=0, timer=0;
@@ -264,7 +270,7 @@ function moved(){ if(paged) return; top(); if(R.type!=="txt") return; if(perform
 function show(){ from=S.scrollTop; const p=part(); $("nrp").textContent=Math.round(p*100)+"%"; $("nri").style.transform=`scaleX(${p.toFixed(3)})`; D.ui="1"; hint(false); }
 function hide(){ D.ui="0"; D.sheet=""; $("nrs").classList.remove("on"); $("nrc").classList.remove("on"); if(pg){ pg.root.dataset.sheet="0"; pg.ui(false); } }
 function open(w){ from=S.scrollTop; D.sheet=w; $(w==="aa"?"nrs":"nrc").classList.add("on"); if(w==="aa") $("nrs").dataset.more="0"; else chapters(); if(pg) pg.root.dataset.sheet="1"; }
-// in pages: a tap beside the options puts them away, and does nothing else
+// in pages: a tap beside the options (or on their two letters again) puts them away, and does nothing else
 RD.addEventListener("click",e=>{ if(paged&&D.sheet&&!e.target.closest("#nrs,.bk")){ e.stopPropagation(); e.preventDefault(); hide(); } },true);
 let ht=0; const hint=on=>{ clearTimeout(ht); const q=$("nrq"); q.classList.toggle("on",!!on); if(on) ht=setTimeout(()=>q.classList.remove("on"),5200); };
 S.addEventListener("click",e=>{ if(paged||!RD.classList.contains("nr")||R.type!=="txt"||e.target.closest("a,button")) return; const g=getSelection&&getSelection(); if(g&&!g.isCollapsed&&String(g).trim()) return; if(D.ui==="1") hide(); else show(); });
