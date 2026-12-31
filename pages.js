@@ -126,6 +126,12 @@ const css=document.createElement("style"); css.textContent=`
 .pgs[data-sheet="1"] .pgf{opacity:0}
 @media (hover:hover) and (pointer:fine){.pgs button.aa:hover{color:var(--ac)}}
 @media (min-width:700px) and (min-height:560px){.pgs button.aa{top:calc(16px + env(safe-area-inset-top));left:20px;font-size:31px}}
+/* the way out: an arrow in the other corner, there from the title to the last page, as plain as the letters (the owner's wish, Dec 31) */
+.pgs button.out{position:absolute;z-index:6;top:calc(10px + env(safe-area-inset-top));right:6px;width:60px;height:52px;display:grid;place-items:center;color:var(--soft);transition:color .25s ease,transform .16s ease;animation:pgIn .9s .45s ease-out both}
+.pgs button.out:active{transform:scale(.9);color:var(--ac)}
+.pgs.exit .pgu .bk{display:none}
+@media (hover:hover) and (pointer:fine){.pgs button.out:hover{color:var(--ac)}}
+@media (min-width:700px) and (min-height:560px){.pgs button.out{top:calc(16px + env(safe-area-inset-top));right:20px}.pgs button.out svg{width:28px;height:28px}}
 /* without a list of chapters and without letters in it the bar only says where I am, so it is no wider than that */
 .pgu .bar.few{left:0;right:0;margin-inline:auto;width:max-content;padding:0 26px;height:48px;border-radius:24px}
 /* the first time on a device: how a page is turned. It stands below the words, where the page number is otherwise */
@@ -213,8 +219,8 @@ function paginate(book,ms,G){            // G: {line,gap,room, give: how far a g
 
 /* ---- the reader ---- */
 function open(o){
-  const host=o.host||document.body, root=document.createElement("div"); root.className="pgs"+(o.app?" app":"")+(o.flown?" flown":"")+(/Android/.test(navigator.userAgent)?" rest":""); root.setAttribute("role","dialog"); root.setAttribute("aria-label",o.story.title); root.dataset.ui="0"; root.dataset.card="1"; root.dataset.sheet="0";
-  root.innerHTML=`<div class="pgm" aria-hidden="true"></div><div class="pgt" tabindex="0"></div><div class="pgf"><div><b></b><i></i></div><s></s></div><div class="pge l"></div><div class="pge r"></div>${o.onAa?'<button type="button" class="aa" aria-label="شكل القراءة">Aa</button>':""}
+  const host=o.host||document.body, root=document.createElement("div"); root.className="pgs"+(o.app?" app":"")+(o.flown?" flown":"")+(o.exit?" exit":"")+(/Android/.test(navigator.userAgent)?" rest":""); root.setAttribute("role","dialog"); root.setAttribute("aria-label",o.story.title); root.dataset.ui="0"; root.dataset.card="1"; root.dataset.sheet="0";
+  root.innerHTML=`<div class="pgm" aria-hidden="true"></div><div class="pgt" tabindex="0"></div><div class="pgf"><div><b></b><i></i></div><s></s></div><div class="pge l"></div><div class="pge r"></div>${o.onAa?'<button type="button" class="aa" aria-label="شكل القراءة">Aa</button>':""}${o.exit?'<button type="button" class="out" aria-label="رجوع"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>':""}
 <div class="pgu"><button type="button" class="gls bk" aria-label="رجوع"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
 <div class="gls ls" hidden></div><div class="gls bar"><button type="button" class="cl" aria-label="الفصول"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 6.5h.01M20 12h.01M20 17.5h.01M4 6.5h12M4 12h12M4 17.5h12"/></svg></button><p></p>${o.onAa?"":'<button type="button" class="z" data-z="-1" aria-label="أصغر" style="font-size:19px">أ</button><button type="button" class="z" data-z="1" aria-label="أكبر" style="font-size:31px">أ</button>'}</div></div>`;
   const q=s=>root.querySelector(s), T=q(".pgt"), ms=q(".pgm"), foot=q(".pgf"), book=read(o.text); host.appendChild(root);
@@ -271,7 +277,7 @@ function open(o){
   T.addEventListener("scroll",()=>{ if(W) near(Math.min(S.length-1,Math.max(0,S.length-1-Math.round(T.scrollLeft/W)))); clearTimeout(rest); rest=setTimeout(settle,110); },{passive:true}); T.addEventListener("scrollend",settle);
   function ui(on){ root.dataset.ui=on?"1":"0"; q(".ls").hidden=true; const z=root.querySelectorAll("[data-z]"); if(z[0]){ z[0].disabled=L.size<=0; z[1].disabled=L.size>=6; } }
   function go(i,slow){ if(i===cur) return ui(false); if(run) run.skip(); ui(false); if(calm()){ jump(i); return arrive(i); } const a=T.animate([{opacity:1},{opacity:0}],{duration:240,fill:"forwards"}); a.finished.then(()=>{ near(i); jump(i); arrive(i); a.cancel(); T.animate([{opacity:0},{opacity:1}],{duration:420}); }).catch(()=>{}); }
-  root.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ if("go" in b.dataset) next(); else if("again" in b.dataset) go(0); else if("close" in b.dataset||b.classList.contains("bk")) close(); else if(b.classList.contains("aa")) o.onAa(); else if(b.dataset.z) resize(L.size+ +b.dataset.z); else if(b.classList.contains("cl")) list(); else if(b.dataset.c) go(+b.dataset.c); return; }
+  root.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ if("go" in b.dataset) next(); else if("again" in b.dataset) go(0); else if("close" in b.dataset||b.classList.contains("bk")||b.classList.contains("out")) close(); else if(b.classList.contains("aa")) o.onAa(); else if(b.dataset.z) resize(L.size+ +b.dataset.z); else if(b.classList.contains("cl")) list(); else if(b.dataset.c) go(+b.dataset.c); return; }
     if(e.target.closest(".bar,.ls")) return; const x=(e.clientX-root.getBoundingClientRect().left)/W; if(x<.35) next(); else if(x>.65) prev()||ui(root.dataset.ui!=="1"); else ui(root.dataset.ui!=="1"); });
   root.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse") return; const x=e.clientX/W, a=e.target.closest("button,.bar,.ls")?"":x<.35?"l":x>.65?"r":""; if(root.dataset.at!==a) root.dataset.at=a; },{passive:true});
   root.querySelectorAll(".pge").forEach(g=>{ let x0=0,done=false; g.addEventListener("touchstart",e=>{ e.preventDefault(); x0=e.touches[0].clientX; done=false; },{passive:false}); g.addEventListener("touchmove",e=>{ const d=e.touches[0].clientX-x0; if(!done&&Math.abs(d)>26){ done=true; d>0?next():prev(); } },{passive:true}); g.addEventListener("touchend",()=>{ if(!done) g.classList.contains("l")?next():prev(); }); });

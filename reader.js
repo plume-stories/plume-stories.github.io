@@ -13,7 +13,7 @@
    A place is a character, not a share of the page's height: s.at = [block, character, px from the top edge, the s.scroll it was saved with].
    s.scroll and s.progress go on being written as before: the library, the other devices and the old reader read them. */
 window.plumeReader=(()=>{
-const PAGES="pages.js?v=10";
+const PAGES="pages.js?v=11";
 const $=id=>document.getElementById(id), RD=$("reader"), S=$("rStage"), wait=ms=>new Promise(r=>setTimeout(r,ms));
 const PAPER={paper:"#FAF7F0",sepia:"#ECDEC3",dark:"#120F18"}, FACE=["sch","ami","nas"], FAM={sch:"Scheherazade New",ami:"Amiri",nas:"Noto Naskh Arabic"};
 const css=document.createElement("style"); css.id="nrcss"; css.textContent=`
@@ -209,7 +209,7 @@ function goPages(s){ const f=s.scroll||0; let at=null;
   const unseen=RD.classList.contains("prep"), sc=$("scrim"), b=story, id=R.id;
   try{ pg=plumePages.open({host:RD,app:true,quiet:unseen,flown:unseen&&!at&&!!b.cover&&!b.coverInvert&&sc.classList.contains("on")&&$("modal").dataset.id===id,
     story:{title:b.title,tag:b.tag,cover:b.cover,coverInvert:b.coverInvert,coverAt:b.coverAt||AT[b.id]},text:words,place:at,look:opts(cur()),
-    onPlace:(p,_,i)=>{ if(i.quiet||R.id!==id) return; if(D.sheet) hide(); placed(st(id),p,i); }, onBack:()=>$("rClose").onclick(), onAa:()=>open("aa"),hint:!store.get("pgHint",false),onHint:()=>store.set("pgHint",true)}); }
+    onPlace:(p,_,i)=>{ if(i.quiet||R.id!==id) return; if(D.sheet) hide(); placed(st(id),p,i); }, onBack:()=>$("rClose").onclick(), onAa:()=>open("aa"),exit:true,hint:!store.get("pgHint",false),onHint:()=>store.set("pgHint",true)}); }
   catch(e){ console.error(e); plain(s); } }
 // a browser in which the pages cannot be made: the book's page, read by scrolling. Nobody is left without the story
 function plain(s){ pg=null; paged=false; RD.querySelectorAll(".pgs").forEach(x=>x.remove()); const a=art, h=document.createElement("div"); let el=a.querySelector(".stbody"); if(!el){ el=document.createElement("div"); el.className="stbody"; a.appendChild(el); }
