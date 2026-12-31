@@ -7,7 +7,7 @@
   "tag": "قصة قصيرة",
   "year": 2026,
   "minutes": 4,
-  "cover": "stories/daeni-ashrah.jpg",
+  "cover": "stories/daeni-ashrah.jpg?v=2",
   "file": "stories/daeni-ashrah.txt",
   "fill": true,
   "scenes": 1
@@ -19,7 +19,7 @@
   "tag": "قصة قصيرة",
   "year": 2026,
   "minutes": 18,
-  "cover": "stories/lujub-alablaq.jpg",
+  "cover": "stories/lujub-alablaq.jpg?v=2",
   "file": "stories/lujub-alablaq.txt",
   "draft": true,
   "only": [
