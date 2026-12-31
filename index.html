@@ -1470,7 +1470,7 @@ $("modal").addEventListener("click",e=>{
   const s = st(id);
   if(e.target.closest("[data-read]")) return openReader(id);
   const r = e.target.closest("[data-r]");
-  if((r || e.target.closest("[data-shelfset]") || e.target.closest("[data-fav]")) && needLogin()) return;
+  if((r || e.target.closest("[data-shelfset]") || e.target.closest("[data-fav]")) && needLogin(r?"":T("Sign in to keep your favorites and your shelf on every device.","سجّل دخولك عشان تنحفظ مفضلتك ورفّك، وتلقاها على أي جهاز."))) return;
   const tapKey = r?"r"+r.dataset.r : e.target.closest("[data-shelfset]")?"sh" : e.target.closest("[data-fav]")?"fav" : "";
   if(tapKey && document.documentElement.classList.contains("ns")){ const now=performance.now(); if(window.__mTap && window.__mTap.k===tapKey && now-window.__mTap.t<320) return; window.__mTap={k:tapKey,t:now}; }  // an accidental double tap must not undo itself
   if(r){ const v=+r.dataset.r; s.rating=s.rating===v?0:v; save(); openBook(id); mPop("rating",s.rating); return; }
@@ -1502,7 +1502,7 @@ if(window.RING_ON){ const s=document.createElement("script"); s.src="ring.js?v=1
   const idle=window.requestIdleCallback||(f=>setTimeout(f,2500)); window.addEventListener("load",()=>idle(()=>load().catch(()=>{}),{timeout:4000})); })();
 // ---- splash screen ----
 (()=>{ const sp=$("splash"); if(!sp) return;
-  let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add("out"); setTimeout(()=>sp.remove(),1000); try{ window.__pvIntro&&window.__pvIntro(true); }catch(e){} setTimeout(()=>{ try{ window.showWelcome&&window.showWelcome(); }catch(e){} },450); };
+  let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add("out"); setTimeout(()=>sp.remove(),1000); try{ window.__pvIntro&&window.__pvIntro(true); }catch(e){} };
   // the splash covers only the time the library structure needs; it fades out (CSS .9s) the moment cards exist.
   // __libReady is set right after the first render with data; the 6s cap is a safety net for a failed catalog fetch.
   let start;
@@ -1858,30 +1858,9 @@ if(window.__NS){ try{
   addEventListener("scroll",()=>{ if(tk) return; tk=true; requestAnimationFrame(()=>{ tk=false; const v=scrollY>28; if(v!==hc){ hc=v; H.classList.toggle("hc",v); } }); },{passive:true});
 }catch(e){} }}
 </script>
-<div id="welcome" role="dialog" aria-label="أهلًا بك">
-  <div class="wcard" dir="ltr">
-    <img src="icon-192.png?v=2" alt="" width="58" height="58" style="border-radius:14px;box-shadow:0 0 0 1px rgba(155,107,214,.4),0 0 22px rgba(155,107,214,.3)">
-    <h3>Welcome to plũme</h3>
-    <p>Sign in to save your reading, rate stories and leave notes.<br>Or just read as a guest.</p>
-    <button class="wbtn wmain" id="wAcct">Sign in / Sign up</button>
-    <button class="wbtn" id="wGuest">Continue as guest</button>
-  </div>
-</div>
-<script>
-(function(){
-  const w=document.getElementById("welcome"), K="inkverse:welcomed";
-  const done=()=>{ w.classList.remove("on"); try{ localStorage.setItem(K,"1"); }catch(e){} };
-  window.showWelcome=()=>{ let seen=false; try{ seen=!!localStorage.getItem(K)||!!localStorage.getItem("inkverse:session")||!!localStorage.getItem("inkverse:hadAcct"); }catch(e){}
-    if(seen||window.__user) return; if(window.__deep||new URLSearchParams(location.search).get("story")) return; w.classList.add("on"); };
-  document.getElementById("wGuest").onclick=done;
-  document.getElementById("wAcct").onclick=()=>{ done(); setTimeout(()=>{ if(window.openAcct) window.openAcct(); },250); };
-})();
-</script>
 <script>/* owner preview: Arabic labels + RTL on the instruction cards */
 if(window.__NS){ try{ const q=(s)=>document.querySelector(s), set=(s,t)=>{ const e=q(s); if(e) e.textContent=t; };
   ["acct"].forEach(id=>{ const e=document.getElementById(id); if(e) e.dir="rtl"; }); document.querySelectorAll(".wcard").forEach(e=>e.dir="rtl");
-  set("#welcome h3","أهلًا فيك في plũme"); const wp=q("#welcome .wcard p"); if(wp) wp.innerHTML="سجّل دخولك عشان تنحفظ قراءتك وتقيّم القصص وتكتب ملاحظاتك.<br>أو اقرأ كضيف.";
-  set("#wAcct","تسجيل الدخول / حساب جديد"); set("#wGuest","أكمل كضيف");
   const cx=q("#acct .x"); if(cx) cx.setAttribute("aria-label","إغلاق");
 }catch(e){} }
 </script>
