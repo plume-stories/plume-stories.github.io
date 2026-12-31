@@ -1,7 +1,8 @@
 # Inkverse
 
 A private Arabic short-story library (PWA) written by the repo owner and shared with friends.
-Live: https://plumestories.pages.dev/ — Cloudflare Pages project `plumestories`. Its build command clones THIS repo (`hassanalkaf-a11y/Inkverse`) into `out/`; `.github/workflows/deploy.yml` here calls the Cloudflare deploy hook on every push, so a push goes live in ~1 min. (The Pages project is still linked to `plume-stories/plume-stories.github.io`, whose old mirror workflow is no longer needed.) Old URLs https://hassanalkaf-a11y.github.io/Inkverse/ and https://plume-stories.github.io/ redirect to the new one (script at top of `<head>`).
+Live: https://plumestories.pages.dev/ — Cloudflare Pages project `plumestories`, linked to THIS repo (`plume-stories/plume-stories.github.io`, branch `main`) since Dec 31, 2026. Build command `rm -rf out && mkdir out && git archive HEAD | tar -x -C out`, output directory `out`; a push goes live in ~1 min.
+**Moved here on Dec 31** from `hassanalkaf-a11y/Inkverse`: the owner can no longer sign in to that account and Claude lost access to it. It is frozen at v263; commit hashes named below are in its history. The old mirror workflows (`mirror.yml`, `sync.yml`) were deleted: never bring them back, they would overwrite this repo with the old one. `deploy.yml` (deploy hook) is not needed any more. Old URLs https://hassanalkaf-a11y.github.io/Inkverse/ and https://plume-stories.github.io/ redirect to the live one (script at top of `<head>`).
 Every push to `main` is the release; friends get it at the same link automatically.
 **Commit and push straight to `main`** (no PRs or feature branches) unless the owner asks otherwise — he can't merge PRs from his phone.
 

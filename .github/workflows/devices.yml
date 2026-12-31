@@ -1,0 +1,40 @@
+# Opens the site on real browsers (Safari on iPhone and iPad simulators and on a Mac, Chrome on an Android phone) and walks through the reader.
+# It only looks: nothing here changes the site. Runs when these files change, or by hand (auto = the version in candidate.patch, or else the public site).
+name: devices
+on:
+  push:
+    paths: [".github/workflows/devices.yml", ".github/devices/**"]
+  workflow_dispatch:
+    inputs:
+      target: { description: "auto, new or live", default: "auto" }
+      only: { description: "one device: mac, iphone, ipad or android (empty = all)", default: "" }
+      what: { description: "old = also the old reader with Visualize (?old=1), opening = how smooth the first seconds are, old and new (Android)", default: "" }
+permissions:
+  contents: read
+concurrency:
+  group: devices
+  cancel-in-progress: true
+env:
+  TARGET: ${{ inputs.target || 'auto' }}
+  WHAT: ${{ inputs.what || '' }}
+jobs:
+  apple:
+    if: ${{ inputs.only != 'android' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        which: ${{ fromJSON(inputs.only && format('["{0}"]', inputs.only) || '["mac","iphone","ipad"]') }}
+    runs-on: macos-latest
+    timeout-minutes: 35
+    continue-on-error: true          # the Mac machines are few: GitHub drops a job that has waited 15 minutes; start the workflow again then
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/devices/apple.sh ${{ matrix.which }} "$TARGET" 2>&1 || true
+  android:
+    if: ${{ !inputs.only || inputs.only == 'android' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash .github/devices/android.sh "$TARGET" 2>&1 || true

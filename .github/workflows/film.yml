@@ -1,0 +1,25 @@
+# the film in Safari's engine: every close-up of every story that has one
+name: film
+on:
+  push:
+    paths: [".github/film/**", ".github/workflows/film.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: film
+  cancel-in-progress: true
+jobs:
+  webkit:
+    strategy:
+      fail-fast: false
+      matrix: {story: [laqta-nadira, maataf-mulattakh, daeni-ashrah]}
+    name: ${{ matrix.story }}
+    env: {STORY: "${{ matrix.story }}"}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q playwright pillow --break-system-packages 2>&1 | tail -1; python3 -m playwright install --with-deps webkit 2>&1 | tail -1; mkdir -p out
+          PYTHONPATH=.github/devices PYTHONDONTWRITEBYTECODE=1 timeout 600 python3 .github/film/look.py $([ -f .github/film/candidate.patch ] || echo live) 2>&1 || true
