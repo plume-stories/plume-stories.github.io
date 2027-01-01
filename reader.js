@@ -180,9 +180,7 @@ const D=RD.dataset, bk=ui.querySelector(".nbk"); D.ui="0"; D.sheet=""; bk.classL
 
 /* ---- the reader's settings ---- */
 const cur=()=>{ const l=state["~look"]; if(l&&l.theme) return l;
-  // the first time: what was chosen in the old reader
-  const old=store.get("rLight",null), n=+store.get("rFsN",12)||12, px=n*1.75/.96, F=[17,18.5,20,21.5,23.5,26,29];
-  return {theme:old===false?"dark":"paper",size:n===12?3:F.reduce((b,x,i)=>Math.abs(x-px)<Math.abs(F[b]-px)?i:b,0),face:0,line:1,para:1,width:1}; };
+  return {theme:"dark",size:3,face:2,line:0,para:1,width:1}; };   // what everybody starts with: the owner's own choice (Jan 1, 2027)
 let late=false;   // the typeface did not arrive in time: this opening goes on in the one that is here
 const metaC=document.querySelector('meta[name="theme-color"]'), meta0=metaC&&metaC.content;
 // in pages the ground is black until he chooses another (bg): so they were from the first day
