@@ -179,7 +179,8 @@ RD.appendChild(ui);
 const D=RD.dataset, bk=ui.querySelector(".nbk"); D.ui="0"; D.sheet=""; bk.classList.add("top");
 
 /* ---- the reader's settings ---- */
-const cur=()=>{ const l=state["~look"]; if(l&&l.theme) return l;
+const LOOK=2;   // raised when everybody is to start again from the settings below: what was chosen before it no longer counts
+const cur=()=>{ const l=state["~look"]; if(l&&l.theme&&l.v>=LOOK) return l;
   return {theme:"dark",size:3,face:2,line:0,para:1,width:1}; };   // what everybody starts with: the owner's own choice (Jan 1, 2027)
 let late=false;   // the typeface did not arrive in time: this opening goes on in the one that is here
 const metaC=document.querySelector('meta[name="theme-color"]'), meta0=metaC&&metaC.content;
@@ -194,7 +195,7 @@ function look(){ const l=cur(), th=ground(l);
   ui.querySelector('[data-z="-1"]').disabled=l.size<=0; ui.querySelector('[data-z="1"]').disabled=l.size>=6; if(paged&&pg) pg.look(opts(l)); }
 const opts=l=>({theme:ground(l),size:l.size,face:l.face,line:l.line,para:l.para,width:l.width});
 // a change of the type keeps the line at the top of the page where it is; one change after another keeps the same word there (hold), so the text does not creep
-async function set(k,v){ const l={...cur(),[k]:v}; delete l.t; if(k==="theme") l.bg=v;
+async function set(k,v){ const l={...cur(),[k]:v,v:LOOK}; delete l.t; if(k==="theme") l.bg=v;
   if(k==="face"){ try{ await Promise.race([document.fonts.load(`21px "${FAM[FACE[v]]}"`,"قصة"),wait(2500)]); }catch(e){} late=false; }
   if(paged){ state["~look"]=l; look(); save(); return; }                       // pages.js makes new pages and keeps the words
   const a=k==="theme"?null:hold=hold||mark(); state["~look"]=l; look(); if(a){ still(); seek(a); from=S.scrollTop; last=a; } save(); }
