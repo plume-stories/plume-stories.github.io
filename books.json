@@ -1,6 +1,6 @@
 [
-  {"id": "khamsa-wa-ishroon", "title": "خمسة وعِشرون عاماً", "genre": "Science Fiction", "tag": "قصة قصيرة", "year": 2027, "minutes": 10, "coverAt": "50% 82%", "cover": "stories/khamsa-wa-ishroon.jpg", "file": "stories/khamsa-wa-ishroon.txt"},
-  {"id": "hawas-aliktinaz", "title": "منعزل", "genre": "Mystery", "tag": "قصة قصيرة", "year": 2026, "minutes": 3, "cover": "stories/hawas-aliktinaz.jpg?v=2", "file": "stories/hawas-aliktinaz.txt"},
+  {"id": "khamsa-wa-ishroon", "link": "25", "title": "خمسة وعِشرون عاماً", "genre": "Science Fiction", "tag": "قصة قصيرة", "year": 2027, "minutes": 10, "coverAt": "50% 82%", "cover": "stories/khamsa-wa-ishroon.jpg", "file": "stories/khamsa-wa-ishroon.txt"},
+  {"id": "hawas-aliktinaz", "link": "munazil", "title": "منعزل", "genre": "Mystery", "tag": "قصة قصيرة", "year": 2026, "minutes": 3, "cover": "stories/hawas-aliktinaz.jpg?v=2", "file": "stories/hawas-aliktinaz.txt"},
  {
   "id": "daeni-ashrah",
   "title": "دعني أشرح",

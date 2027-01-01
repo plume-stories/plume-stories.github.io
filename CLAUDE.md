@@ -55,6 +55,8 @@ Every push to `main` is the release; friends get it at the same link automatical
 3. Bump the cache in `sw.js`, commit, push.
 4. Give the owner the deep link `https://plumestories.pages.dev/?story=<id>` (opens the story directly).
 
+**A link to one story alone (his wish, Jan 1, 2027, v285):** `https://plumestories.pages.dev/?s=<link or id>` opens the story and the visitor sees no other one (catalog cut to it, no tab bar, search or install button; class `solo` on `<html>`; the address keeps `?s=`, so a refresh stays). `"link"` in books.json = the short word for it: `munazil` («منعزل»), `25` («خمسة وعِشرون عاماً»); give every story one when he asks for its link (the ids may give something away). Who knows the main address can still open everything. Check: `/home/claude/scene/site/solo.py`.
+
 ## Services
 - **Accounts + sync: Firebase** project `inkverse-9fdc5`, email/password only, via REST (no SDK, for instant load).
   Firestore doc `users/{uid}`: `state` (JSON of per-story state), plus readable `email, lastSeen, device, lastStory, notes, ratings, finished`.
