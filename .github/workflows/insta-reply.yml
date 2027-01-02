@@ -1,0 +1,9 @@
+name: insta-reply
+on: workflow_dispatch
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -m 40 -L -o r.html -w '>> %{http_code} redirects %{num_redirects}\n' -H 'Content-Type: text/plain' --data '{"device":"iphone","again":true}' "https://script.google.com/macros/s/AKfycbwanzIIv2CXIQnlw28eJwM5StAMjQ2t9OPwkOIsmYDXhYXOsA9_yEwGCxSjbvoJQoDhhw/exec"
+          echo ">> $(sed 's/<style.*<\/style>//g;s/<[^>]*>/ /g' r.html | tr -s ' \n' ' ' | head -c 400)"
