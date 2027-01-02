@@ -1,0 +1,25 @@
+name: insta
+on: workflow_dispatch
+jobs:
+  mail:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - run: |
+          cat > t.py <<'P'
+          from playwright.sync_api import sync_playwright
+          UA="Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 390.0.0.28.85"
+          with sync_playwright() as p:
+              b=p.chromium.launch()
+              for name,ua,wd in (("plain visitor",UA.split(" Instagram")[0],False),("automated",UA,True),("instagram",UA,False)):
+                  c=b.new_context(user_agent=ua,viewport={"width":390,"height":700},is_mobile=True,has_touch=True)
+                  c.route("**cloud.umami.is**",lambda r:r.abort())
+                  if not wd: c.add_init_script("Object.defineProperty(Navigator.prototype,'webdriver',{get:()=>false})")
+                  g=c.new_page(); seen=[]; err=[]
+                  c.on("request",lambda r:"script.google" in r.url and seen.append((r.method,r.post_data)))
+                  c.on("response",lambda r:"script.google" in r.url and seen.append(r.status))
+                  g.on("pageerror",lambda e:err.append(str(e)))
+                  g.goto("https://plumestories.pages.dev/"); g.wait_for_timeout(9000); g.reload(); g.wait_for_timeout(5000)
+                  print(">>",name,"|",seen,"|",g.url,"| errors",err)
+          P
+          python3 t.py

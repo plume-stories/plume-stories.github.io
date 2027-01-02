@@ -64,6 +64,7 @@ Every push to `main` is the release; friends get it at the same link automatical
   Ratings, notes, shelves, favorites and bookmarks require sign-in (`needLogin()`).
 - **Reader notes → owner: Formspree** `https://formspree.io/f/mljbkgjo` (story, rating, note, account email, device).
 - **Push notifications: REMOVED (Dec 25, owner).** OneSignal (SDK loader, init, account linking, `push/OneSignalSDKWorker.js`), the bell button, the «Get the app / Never miss a story» card (`#a2hs`) with its iOS/Android/in-app-browser instructions and permission flow are all gone. Only `beforeinstallprompt` is still captured (`window.__installEvt`) for the coming optional «Install Plũme» button.
+- **Mail for every visit from Instagram (his wish, Jan 2, 2027, v286):** the page tells his own Google Apps Script (`/exec` address in index.html, before the service worker block), which mails him time, device and first / again. Known by Instagram's in-app browser or the referrer; the link in his bio stays the plain one (his condition). Once a visit, not for him signed in, not for automated browsers, only on the live address. No names possible; about 100 mails a day (Google's limit). Check: `.github/workflows/insta.yml` (by hand; **sends him one real mail**).
 - **Analytics: Umami** website `c84b775f-79b1-4920-9d93-89564b696856`; each opened story is event `قصة: <title>`.
 
 ## Performance rules (Phase 1, Dec 2026)

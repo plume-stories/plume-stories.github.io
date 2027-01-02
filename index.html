@@ -1592,6 +1592,12 @@ function fontIn(ms){ return Promise.race([new Promise(r=>{ const l=document.getE
 })();
 // back to the library (no card, no reader open): the page title returns to the site title
 try{ const rd=document.getElementById("reader"), sc=document.getElementById("scrim"); if(rd) new MutationObserver(()=>{ if(window.__baseTitle&&!rd.classList.contains("on")&&!(sc&&sc.classList.contains("on"))) document.title=window.__baseTitle; }).observe(rd,{attributes:true,attributeFilter:["class"]}); }catch(e){}
+// somebody came from Instagram: a mail to the owner (his wish, Jan 2, 2027), through his own Google Apps Script; once a visit, no names, never for himself or a test
+try{ const ua=navigator.userAgent, ss=sessionStorage, ls=localStorage;
+  if((/Instagram/.test(ua)||/(^|\.)instagram\.com$/.test(document.referrer?new URL(document.referrer).hostname:"")) && location.hostname==="plumestories.pages.dev" && !navigator.webdriver && !window.__OWN && !ss.getItem("inkverse:ig")){
+    ss.setItem("inkverse:ig","1"); const again=!!ls.getItem("inkverse:ig"); ls.setItem("inkverse:ig","1");
+    fetch("https://script.google.com/macros/s/AKfycbwanzIIv2CXIQnlw28eJwM5StAMjQ2t9OPwkOIsmYDXhYXOsA9_yEwGCxSjbvoJQoDhhw/exec",{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({device:/iPhone/.test(ua)?"iphone":/Android/.test(ua)?"android":"other",again})}).catch(()=>{});
+  } }catch(e){}
 if("serviceWorker" in navigator){
   // an update never interrupts reading: refresh only when no story is open, otherwise wait until it is closed
   let pendingReload=false, reloaded=false;
